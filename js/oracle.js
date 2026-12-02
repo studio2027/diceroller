@@ -1,0 +1,83 @@
+// Dane i losowania zestawu „Wyrocznia”: pytania, hasła (I Ching × Lenormand),
+// rzut na odchylenie, test sceny oraz abstrakty I Ching z przemianą.
+
+// Pytania do wyroczni: rodzaj elementu (k8) × pytanie (k6).
+const oracleQuestions = [{"category": "Miejsce", "questions": ["Jakie robi pierwsze wrażenie?", "Czemu służy albo służyło?", "Co jest tu nie tak albo co się ostatnio zmieniło?", "Kto albo co tu rządzi?", "Co jest tu ukryte?", "Co się tu stanie, jeśli nikt nie zareaguje?"]}, {"category": "Osoba", "questions": ["Jakie robi pierwsze wrażenie?", "Czego chce?", "Czego się boi?", "Co ukrywa?", "Jak traktuje bohaterów?", "Co ją ukształtowało?"]}, {"category": "Frakcja lub grupa", "questions": ["Co ją spaja?", "Czego chce jako całość?", "Jakimi metodami działa?", "Z kim rywalizuje albo kogo się boi?", "Gdzie ma wewnętrzne pęknięcie?", "Co daje swoim członkom?"]}, {"category": "Przedmiot lub artefakt", "questions": ["Czym się wyróżnia na pierwszy rzut oka?", "Do czego służy albo służył?", "Skąd pochodzi?", "Jaką ma cenę albo wadę?", "Kto go szuka?", "Jaki wątek otwiera?"]}, {"category": "Zdarzenie lub scena", "questions": ["Co właśnie się dzieje?", "Kto albo co to wywołało?", "Kogo dotyczy najbardziej?", "Co jest stawką?", "Co komplikuje sytuację?", "Jak się skończy, jeśli bohaterowie się nie włączą?"]}, {"category": "Zagrożenie lub przeciwnik", "questions": ["Jaki jest pierwszy znak jego obecności?", "Co nim kieruje?", "Jak działa?", "Gdzie ma słaby punkt?", "Kto mu pomaga albo na nim korzysta?", "Co się stanie, gdy wygra?"]}, {"category": "Tajemnica lub trop", "questions": ["Czego dotyczy prawda?", "Kto ją zna?", "Dlaczego jest ukryta?", "Jaki ślad do niej prowadzi?", "Jaki fałszywy trop się z nią wiąże?", "Co się zmieni, gdy wyjdzie na jaw?"]}, {"category": "Społeczność lub kultura", "questions": ["Z czego żyje?", "Co ceni najbardziej?", "Co jest tabu?", "Kto ma realną władzę?", "Jak traktuje obcych?", "Co ją teraz niepokoi?"]}];
+
+// Hasła: połączona lista I Ching × Lenormand, posortowana wg użyteczności.
+const oracleKeywords = [{"main": "Klucz", "core": "rozwiązanie, dostęp, odblokowanie, pewność", "pair": "Góra"}, {"main": "Góra", "core": "przeszkoda, bezruch, opóźnienie, niewzruszoność", "pair": "Klucz"}, {"main": "Rozstaje", "core": "wybór, alternatywy, rozejście się dróg", "pair": "Podążanie"}, {"main": "Wąż", "core": "pokusa, zdrada, kręta droga, przebiegłość, mądrość", "pair": "Kosa"}, {"main": "Kosa", "core": "nagłe cięcie, decyzja, przełom, niebezpieczeństwo", "pair": "Wąż"}, {"main": "Lis", "core": "spryt, podstęp, fałsz, praca na własny rachunek", "pair": "Pies"}, {"main": "Studnia", "core": "źródło, zasób wspólny, głębia, zaniedbanie", "pair": "Krzyż"}, {"main": "Jeździec", "core": "nadejście, wieść, gość, pośpiech", "pair": "Wieża"}, {"main": "Statek", "core": "podróż, obcość, handel, oddalenie", "pair": "Kotwica"}, {"main": "Niedźwiedź", "core": "siła, władza, opiekun, zasoby, zachłanność", "pair": "Odwrót"}, {"main": "Księga", "core": "sekret, wiedza, nauka, coś nieodkrytego", "pair": "List"}, {"main": "Ugięta belka", "core": "przeciążenie, wyjątkowa sytuacja, struktura na granicy", "pair": "Szczęki"}, {"main": "Zepsuta misa", "core": "odziedziczone zepsucie, naprawa błędów przeszłości", "pair": "Podążanie"}, {"main": "Ogon tygrysa", "core": "ryzyko wobec silniejszego, etykieta, ostrożny krok", "pair": "Chmury"}, {"main": "Myszy", "core": "erozja, ubytek, kradzież, drobne straty, niepokój", "pair": "Przyrost"}, {"main": "Kocioł", "core": "przemiana przez ogień, rytuał, uczta, alchemia", "pair": "Zrzucona skóra"}, {"main": "Wieża", "core": "instytucja, dystans, wgląd z wysoka, samotność", "pair": "Jeździec"}, {"main": "Trumna", "core": "koniec, zamknięcie, choroba, rozpad", "pair": "Powrót"}, {"main": "Dom", "core": "dom, rodzina, bezpieczeństwo, prywatność", "pair": "Rozdźwięk"}, {"main": "Drzewo", "core": "wzrost, zdrowie, korzenie, pochodzenie, czas", "pair": "Ogród"}, {"main": "Serce", "core": "uczucie, przyciąganie, wpływ, pasja", "pair": "Kotwica"}, {"main": "Pies", "core": "przyjaciel, lojalność, sojusznik, wspólnota", "pair": "Lis"}, {"main": "Krzyż", "core": "brzemię, cierpienie, obowiązek, wiara, próba", "pair": "Studnia"}, {"main": "Grom", "core": "wstrząs, przebudzenie, nagłe zdarzenie, strach", "pair": "Góra"}, {"main": "Przepaść", "core": "niebezpieczeństwo, powtarzająca się pułapka, nurt", "pair": "Ogień"}, {"main": "Przed przeprawą", "core": "próg, niedokończone, ostatni krok przed celem", "pair": "Po przeprawie"}, {"main": "Chmury", "core": "niejasność, zamęt, napięcie wiszące w powietrzu", "pair": "Słońce"}, {"main": "Rózga", "core": "konflikt, kara, spór, dyscyplina, powtarzanie", "pair": "Bukiet"}, {"main": "Pierścień", "core": "umowa, sojusz, zobowiązanie, cykl", "pair": "Wojsko"}, {"main": "Dziecko", "core": "początek, niedojrzałość, nauka, trudne narodziny", "pair": "Lilie"}, {"main": "Bukiet", "core": "dar, piękno, uprzejmość, zaproszenie, pozór", "pair": "Rózga"}, {"main": "List", "core": "wiadomość, dokument, zapis, dowód", "pair": "Księga"}, {"main": "Ptaki", "core": "rozmowy, plotki, nerwowość, drobne przekroczenie", "pair": "Szczerość"}, {"main": "Ogień", "core": "blask, widoczność, zależność od paliwa, przywiązanie", "pair": "Przepaść"}, {"main": "Wojsko", "core": "zorganizowana siła, dowództwo, mobilizacja", "pair": "Pierścień"}, {"main": "Zrzucona skóra", "core": "rewolucja, gwałtowna zmiana, porzucenie starego", "pair": "Kocioł"}, {"main": "Słońce", "core": "sukces, jasność, energia, szczyt, rozkwit", "pair": "Zaćmienie"}, {"main": "Ryby", "core": "bogactwo, handel, przepływ, niezależność", "pair": "Myszy"}, {"main": "Koniczyna", "core": "szczęście, krótka okazja, przypadek, spontaniczność", "pair": "Tama"}, {"main": "Księżyc", "core": "uznanie, emocje, intuicja, cykl, noc", "pair": "Słońce"}, {"main": "Gwiazdy", "core": "nadzieja, kierunek, wizja, sieć powiązań", "pair": "Chmury"}, {"main": "Ogród", "core": "zgromadzenie, publiczność, społeczność, wydarzenie", "pair": "Drzewo"}, {"main": "Bocian", "core": "zmiana, przeprowadzka, poprawa krok po kroku", "pair": "Panna młoda"}, {"main": "Kotwica", "core": "stabilność, trwanie, przywiązanie, utknięcie", "pair": "Statek"}, {"main": "Zaćmienie", "core": "ukryty blask, przetrwanie złych czasów, maskowanie", "pair": "Słońce"}, {"main": "Lilie", "core": "spokój, cnota, dojrzałość, starość, skromność", "pair": "Dziecko"}, {"main": "Powrót", "core": "nowy początek, zawrócenie, cykl", "pair": "Trumna"}, {"main": "Wiatr", "core": "łagodny, ale stały wpływ, przenikanie, rozkaz", "pair": "Jezioro"}, {"main": "Rozdźwięk", "core": "polaryzacja, obcość, dwie strony patrzą inaczej", "pair": "Dom"}, {"main": "Tama", "core": "powstrzymana siła, zgromadzony potencjał, zapasy", "pair": "Koniczyna"}, {"main": "Niebo", "core": "inicjatywa, aktywna siła, ojciec, władca", "pair": "Ziemia"}, {"main": "Ziemia", "core": "przyjmowanie, podpora, matka, nośnik", "pair": "Niebo"}, {"main": "Szczęki", "core": "odżywianie, to, co przyjmujesz, mowa, utrzymanie", "pair": "Ugięta belka"}, {"main": "Jezioro", "core": "radość, rozmowa, wymiana, przyjemność", "pair": "Wiatr"}, {"main": "Odwrót", "core": "dystans, wycofanie, strategiczna ucieczka", "pair": "Niedźwiedź"}, {"main": "Entuzjazm", "core": "porywanie innych, mobilizacja, muzyka, zapał", "pair": "Lilie"}, {"main": "Zastój", "core": "blokada, brak porozumienia, zamknięte wrota", "pair": "Pokój"}, {"main": "Po przeprawie", "core": "dopełnienie, porządek, który zaczyna się sypać", "pair": "Przed przeprawą"}, {"main": "Panna młoda", "core": "podporządkowana rola, układ bez równowagi", "pair": "Bocian"}, {"main": "Pokój", "core": "harmonia, porozumienie, dobry czas", "pair": "Zastój"}, {"main": "Oczekiwanie", "core": "cierpliwość, przygotowanie, czekanie na moment", "pair": "Rózga"}, {"main": "Podążanie", "core": "dostosowanie, naśladowanie, iść za kimś", "pair": "Rozstaje"}, {"main": "Rozproszenie", "core": "rozwianie, rozpuszczenie sztywności, rozpad grupy", "pair": "Umiar"}, {"main": "Umiar", "core": "granice, zasady, miara, artykulacja", "pair": "Rozproszenie"}, {"main": "Szczerość", "core": "wewnętrzna prawda, zaufanie, więź", "pair": "Ptaki"}, {"main": "Przyrost", "core": "korzyść, pomnażanie, dobry moment do działania", "pair": "Myszy"}];
+
+// Rzut na odchylenie, skala standardowa na k20.
+const oracleDeviation = [
+  { max: 3,  main: 'Znacznie dodatnie',    alt: 'znacznie w górę / dużo więcej / wyraźnie lepiej / tak, i…' },
+  { max: 7,  main: 'Nieznacznie dodatnie', alt: 'lekko w górę / trochę więcej / trochę lepiej / tak' },
+  { max: 13, main: 'Zerowe',               alt: 'standard / tak, ale… / nie, ale… / remis' },
+  { max: 17, main: 'Nieznacznie ujemne',   alt: 'lekko w dół / trochę mniej / trochę gorzej / nie' },
+  { max: 20, main: 'Znacznie ujemne',      alt: 'znacznie w dół / dużo mniej / wyraźnie gorzej / nie, i…' }
+];
+
+// Test sceny: odchylenie na k20 rzucone na początku sceny.
+const oracleScene = [
+  { max: 3,  main: 'Scena przerwana', alt: 'dzieje się coś innego: Pytanie (zdarzenie) + Hasło' },
+  { max: 7,  main: 'Scena zmieniona', alt: 'coś jest inaczej: rzuć Hasło i zapytaj, co' },
+  { max: 13, main: 'Scena zgodna z oczekiwaniem', alt: 'graj tak, jak planowałeś' },
+  { max: 17, main: 'Scena zmieniona', alt: 'coś jest inaczej: rzuć Hasło i zapytaj, co' },
+  { max: 20, main: 'Scena przerwana', alt: 'dzieje się coś innego: Pytanie (zdarzenie) + Hasło' }
+];
+
+// Abstrakty I Ching: ichingGrid[X-1][Y-1] = { n: numer chiński, words: [3 słowa] }.
+const ichingGrid = [[{"n": 2, "words": ["Uległość", "Otwartość", "Poddanie"]}, {"n": 16, "words": ["Entuzjazm", "Radość", "Przygotowanie"]}, {"n": 8, "words": ["Jedność", "Sojusz", "Trzymanie się razem"]}, {"n": 45, "words": ["Wspólnota", "Zbiórka", "Gromadzenie"]}, {"n": 23, "words": ["Rozpad", "Redukcja", "Obdzieranie"]}, {"n": 35, "words": ["Postęp", "Awans", "Rozkwit"]}, {"n": 20, "words": ["Obserwacja", "Wgląd", "Kontemplacja"]}, {"n": 12, "words": ["Stagnacja", "Przeszkoda", "Zastój"]}], [{"n": 24, "words": ["Nowy początek", "Zawrócenie", "Powrót"]}, {"n": 51, "words": ["Przebudzenie", "Grom", "Wstrząs"]}, {"n": 3, "words": ["Trudny początek", "Kiełkowanie", "Początkowe trudności"]}, {"n": 17, "words": ["Dostosowanie", "Naśladowanie", "Podążanie"]}, {"n": 27, "words": ["Utrzymanie", "Kącik ust", "Pokarm"]}, {"n": 21, "words": ["Przełamanie", "Kara", "Przegryzanie"]}, {"n": 42, "words": ["Wzrost", "Korzyść", "Pomnażanie"]}, {"n": 25, "words": ["Spontaniczność", "Brak knucia", "Niewinność"]}], [{"n": 7, "words": ["Dyscyplina", "Wojsko", "Prowadzenie"]}, {"n": 40, "words": ["Uwolnienie", "Odwilż", "Rozwiązanie"]}, {"n": 29, "words": ["Niebezpieczeństwo", "Powtórne niebezpieczeństwo", "Przepaść"]}, {"n": 47, "words": ["Ograniczenie", "Wyczerpanie", "Uciążliwość"]}, {"n": 4, "words": ["Nauka", "Niedoświadczenie", "Młodzieńcza głupota"]}, {"n": 64, "words": ["Niedokończone", "Próg", "Jeszcze nieprzeprawiony"]}, {"n": 59, "words": ["Rozwianie", "Rozpad", "Rozproszenie"]}, {"n": 6, "words": ["Konflikt", "Proces", "Spór"]}], [{"n": 19, "words": ["Nadejście", "Opieka", "Zbliżanie"]}, {"n": 54, "words": ["Podporządkowana rola", "Ostrożność", "Wydawanie panny"]}, {"n": 60, "words": ["Umiar", "Ograniczenie", "Artykulacja"]}, {"n": 58, "words": ["Wymiana", "Otwartość", "Radość"]}, {"n": 41, "words": ["Oszczędność", "Strata", "Zmniejszanie"]}, {"n": 38, "words": ["Rozdźwięk", "Sprzeciw", "Polaryzacja"]}, {"n": 61, "words": ["Szczerość", "Więź", "Wewnętrzna prawda"]}, {"n": 10, "words": ["Ostrożny krok", "Postępowanie", "Stąpanie"]}], [{"n": 15, "words": ["Pokora", "Umiar", "Skromność"]}, {"n": 62, "words": ["Ostrożność", "Drobny błąd", "Małe przekroczenie"]}, {"n": 39, "words": ["Trudność", "Przeszkoda", "Utykanie"]}, {"n": 31, "words": ["Wzajemność", "Wpływ", "Oddziaływanie"]}, {"n": 52, "words": ["Trwanie w bezruchu", "Znieruchomienie", "Medytujący (Góra)"]}, {"n": 56, "words": ["Przejściowość", "Tułaczka", "Wędrowanie"]}, {"n": 53, "words": ["Powolny postęp", "Stopniowy rozwój", "Stopniowy postęp"]}, {"n": 33, "words": ["Dystans", "Odwrót", "Wycofanie"]}], [{"n": 36, "words": ["Cierpienie", "Ukryty blask", "Przyćmienie światła"]}, {"n": 55, "words": ["Pełnia", "Szczyt", "Obfitość"]}, {"n": 63, "words": ["Dopełnienie", "Porządek", "Już przeprawiony"]}, {"n": 49, "words": ["Przemiana", "Rewolucja", "Odzieranie ze skóry"]}, {"n": 22, "words": ["Elegancja", "Forma", "Zdobienie"]}, {"n": 30, "words": ["Jasność", "Przyleganie", "Blask"]}, {"n": 37, "words": ["Wspólnota", "Rodzina", "Domownicy"]}, {"n": 13, "words": ["Jedność", "Współdziałanie", "Zgoda ludzi"]}], [{"n": 46, "words": ["Awans", "Pięcie się w górę", "Wznoszenie"]}, {"n": 32, "words": ["Stałość", "Trwałość", "Wytrwałość"]}, {"n": 48, "words": ["Źródło", "Zasób", "Studnia"]}, {"n": 28, "words": ["Przeciążenie", "Nadmiar", "Wielkie przekroczenie"]}, {"n": 18, "words": ["Usuwanie zepsucia", "Naprawianie", "Naprawianie zniszczeń"]}, {"n": 50, "words": ["Ugotowanie", "Przemiana", "Kocioł"]}, {"n": 57, "words": ["Przenikanie", "Wiatr", "Łagodność"]}, {"n": 44, "words": ["Natknięcie się", "Pokusa", "Spotkanie"]}], [{"n": 11, "words": ["Harmonia", "Pokój", "Przenikanie"]}, {"n": 34, "words": ["Siła", "Dojrzałość", "Wielka moc"]}, {"n": 5, "words": ["Cierpliwość", "Przygotowanie", "Oczekiwanie"]}, {"n": 43, "words": ["Usunięcie", "Zdecydowanie", "Przełom"]}, {"n": 26, "words": ["Powściągliwość", "Potencjał", "Wielkie gromadzenie"]}, {"n": 14, "words": ["Obfitość", "Władanie", "Wielkie posiadanie"]}, {"n": 9, "words": ["Drobne ograniczenie", "Małe gromadzenie", "Ćwiczenie powściągliwości"]}, {"n": 1, "words": ["Twórcza moc", "Inicjatywa", "Siła"]}]];
+
+// Tabela przemiany, metoda k88 (k8 dziesiątki, k8 jedności).
+// max = górna granica wyniku k88, map = nowa wartość X lub Y dla kolumn 1–8 (null = bez zmian).
+const ichingTransform = [
+  { max: 43, map: null },
+  { max: 54, map: [2, 1, 4, 3, 6, 5, 8, 7] },
+  { max: 65, map: [3, 4, 1, 2, 7, 8, 5, 6] },
+  { max: 76, map: [5, 6, 7, 8, 1, 2, 3, 4] },
+  { max: 81, map: [4, 3, 2, 1, 8, 7, 6, 5] },
+  { max: 84, map: [6, 5, 8, 7, 2, 1, 4, 3] },
+  { max: 87, map: [7, 8, 5, 6, 3, 4, 1, 2] },
+  { max: 88, map: [8, 7, 6, 5, 4, 3, 2, 1] }
+];
+
+function oracleRandInt(max) { return Math.floor(Math.random() * max) + 1; }
+
+function rollOracleQuestion() {
+  const c = oracleRandInt(8), q = oracleRandInt(6);
+  const cat = oracleQuestions[c - 1];
+  return { main: cat.questions[q - 1], alternative: `${cat.category} · k8: ${c}, k6: ${q}`, type: 'oracle-question' };
+}
+
+function rollOracleKeyword() {
+  const k = oracleKeywords[Math.floor(Math.random() * oracleKeywords.length)];
+  return { main: k.main, alternative: `${k.core} · para: ${k.pair}`, type: 'oracle-keyword' };
+}
+
+function rollOnK20Table(table, type) {
+  const v = oracleRandInt(20);
+  const row = table.find(r => v <= r.max);
+  return { main: row.main, alternative: `${row.alt} · k20: ${v}`, type };
+}
+
+function rollOracleDeviation() { return rollOnK20Table(oracleDeviation, 'oracle-deviation'); }
+function rollOracleScene() { return rollOnK20Table(oracleScene, 'oracle-scene'); }
+
+function ichingTransformValue(value) {
+  const roll = oracleRandInt(8) * 10 + oracleRandInt(8);
+  const row = ichingTransform.find(r => roll <= r.max);
+  return row.map ? row.map[value - 1] : value;
+}
+
+function ichingLabel(x, y) {
+  const h = ichingGrid[x - 1][y - 1];
+  return `[${x},${y}] ${h.words.join(', ')}`;
+}
+
+function rollIching() {
+  const x = oracleRandInt(8), y = oracleRandInt(8);
+  const nx = ichingTransformValue(x), ny = ichingTransformValue(y);
+  const h = ichingGrid[x - 1][y - 1];
+  const alt = (nx === x && ny === y) ? `[${x},${y}] bez przemiany` : `[${x},${y}] zamienia się na ${ichingLabel(nx, ny)}`;
+  return { main: h.words.join(', '), alternative: alt, type: 'oracle-iching' };
+}

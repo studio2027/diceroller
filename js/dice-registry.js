@@ -69,6 +69,12 @@ const diceRegistry = {
   'verb': { label: '', color: '#c2632f', type: 'word', iconText: 'CZ', wordTypeLabel: 'Czasownik', roll: () => rollWord(verbs, 'verb') },
   'abstract': { label: '', color: '#7a4fae', type: 'word', iconText: 'AB', wordTypeLabel: 'Abstrakt', roll: () => rollWord(abstracts, 'abstract') },
   'consequence': { label: '', color: '#b91c1c', type: 'word', iconText: 'KN', wordTypeLabel: 'Konsekwencja', roll: () => rollWord(consequences, 'consequence') },
+  // Zestaw „Wyrocznia” (dane i losowania w js/oracle.js)
+  'oracle-question':  { label: '', color: '#2f6f8f', type: 'word', iconText: 'PY', wordTypeLabel: 'Pytanie', roll: () => rollOracleQuestion() },
+  'oracle-keyword':   { label: '', color: '#8a5a1e', type: 'word', iconText: 'HS', wordTypeLabel: 'Hasło', roll: () => rollOracleKeyword() },
+  'oracle-deviation': { label: '', color: '#4b5563', type: 'word', iconText: 'OD', wordTypeLabel: 'Odchylenie', roll: () => rollOracleDeviation() },
+  'oracle-scene':     { label: '', color: '#6d28d9', type: 'word', iconText: 'SC', wordTypeLabel: 'Test sceny', roll: () => rollOracleScene() },
+  'oracle-iching':    { label: '', color: '#9f1239', type: 'word', iconText: 'IC', wordTypeLabel: 'I Ching', roll: () => rollIching() },
   'anyword': { label: '', color: '#4a4a70', type: 'word', iconText: 'MIX', wordTypeLabel: '', roll: () => {
   const types = ['noun', 'verb', 'abstract',];
   const type = types[Math.floor(Math.random() * types.length)];
@@ -88,13 +94,15 @@ const initialCreatorTemplates = [
   { sides: '7' }, { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '16' }, { sides: '20' }, { sides: '100' }, { sides: '1000' },
   { sides: 'range', min: 0, max: 9, label: '0-9' },
   { sides: 'range', min: 0, max: 99, label: '00-99', pad: 2, color: '#3366cc' },
-  { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'consequence' }, { sides: 'anyword' }
+  { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'consequence' }, { sides: 'anyword' },
+  { sides: 'oracle-question' }, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' }
 ];
 
 const initialActivePool = [
   { sides: '3' }, { sides: '4' }, { sides: '5' }, { sides: '6' }, { sides: '6dots' },
   { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '20' }, { sides: '100' },
   { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'consequence' }, { sides: 'anyword' },
+  { sides: 'oracle-question' }, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' },
   { sides: 'fudge' }, { sides: 'fu' }, { sides: 'ed_bonus' }, { sides: 'ed_penalty' },
   { sides: 'ed_bonus_half' }, { sides: 'ed_penalty_half' }, { sides: 'ed_bonus_2_3' }, { sides: 'ed_penalty_2_3' }
 ];
