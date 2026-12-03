@@ -77,10 +77,13 @@ special.push(section('test-sceny', 'oracle-scene', 'Test sceny', 'k20 na począt
   rangeRows(oracleScene).map(r => `<tr><td class="num">${r.range}</td><td class="main">${esc(r.main)}</td><td>${esc(r.alt)}</td></tr>`).join('') +
   `</tbody></table>`));
 
-special.push(section('i-ching', 'oracle-iching', 'I Ching', 'k8 × k8 z przemianą k88',
-  `<p>Rzuć k8 na X i k8 na Y – to heksagram [X,Y] z tabeli niżej (liczba przy nazwie to numer w tradycyjnej numeracji I Ching).
-   Potem osobno dla X i dla Y rzuć k88 (k8 na dziesiątki, k8 na jedności) i sprawdź w tabeli przemiany, czy wartość się zmienia.
-   Wynik czytasz jako „pierwszy heksagram zamienia się w drugi”. Bez przemiany zostaje około 18% rzutów.</p>` +
+special.push(section('i-ching', 'oracle-iching-single', 'I Ching: heksagram i przemiana', 'dwie kości: ☯️ Heksagram i ☯️ Przemiana',
+  `<p><strong>☯️ Heksagram</strong> losuje jeden heksagram: rzut k8 na X i k8 na Y daje pole [X,Y] w tabeli niżej
+   (liczba przy nazwie to numer w tradycyjnej numeracji I Ching). Trzy słowa opisują sytuację.</p>
+   <p><strong>☯️ Przemiana</strong> robi to samo, a potem osobno dla X i dla Y rzuca k88 (k8 na dziesiątki, k8 na jedności)
+   i sprawdza w tabeli przemiany, czy liczba się zmienia. Górna linia wyniku to <em>jak jest teraz</em>,
+   dolna to <em>dokąd to zmierza</em>, np. „[3,5] → zmierza ku: Rozwianie, Rozpad, Rozproszenie [3,7]”.
+   W około 18% rzutów nic się nie zmienia: „→ bez zmian: sytuacja trwa”.</p>` +
   `<table><thead><tr><th>k88</th>${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<th>${n}</th>`).join('')}</tr></thead><tbody>` +
   (() => { let from = 11; return ichingTransform.map(r => { const range = from === r.max ? `${r.max}` : `${from}–${r.max}`; from = r.max + 1;
     return `<tr><td class="num">${range}</td>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<td>${r.map ? r.map[i] : 'bz.'}</td>`).join('')}</tr>`; }).join(''); })() +

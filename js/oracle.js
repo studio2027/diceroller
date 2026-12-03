@@ -74,13 +74,23 @@ function ichingTransformValue(value) {
 
 function ichingLabel(x, y) {
   const h = ichingGrid[x - 1][y - 1];
-  return `[${x},${y}] ${h.words.join(', ')}`;
+  return `${h.words.join(', ')} [${x},${y}]`;
 }
 
+// Heksagram z przemianą: górna linia – jak jest teraz, dolna – dokąd to zmierza.
 function rollIching() {
   const x = oracleRandInt(8), y = oracleRandInt(8);
   const nx = ichingTransformValue(x), ny = ichingTransformValue(y);
   const h = ichingGrid[x - 1][y - 1];
-  const alt = (nx === x && ny === y) ? `[${x},${y}] bez przemiany` : `[${x},${y}] zamienia się na ${ichingLabel(nx, ny)}`;
+  const alt = (nx === x && ny === y)
+    ? `[${x},${y}] → bez zmian: sytuacja trwa`
+    : `[${x},${y}] → zmierza ku: ${ichingLabel(nx, ny)}`;
   return { main: h.words.join(', '), alternative: alt, type: 'oracle-iching' };
+}
+
+// Sam heksagram, bez przemiany.
+function rollIchingSingle() {
+  const x = oracleRandInt(8), y = oracleRandInt(8);
+  const h = ichingGrid[x - 1][y - 1];
+  return { main: h.words.join(', '), alternative: `[${x},${y}] · heksagram nr ${h.n}`, type: 'oracle-iching-single' };
 }

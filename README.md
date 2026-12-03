@@ -73,7 +73,8 @@ Kości słowne z danymi w `js/oracle.js`:
 | Hasło | 🔮 | jedno z 66 haseł (I Ching × Lenormand) z rdzeniem znaczenia; tylko w kreatorze, poza domyślną pulą |
 | Odchylenie | ⚖️ | rzut na odchylenie, skala standardowa k20 (od „znacznie dodatnie” do „znacznie ujemne”) |
 | Test sceny | 🎬 | k20 na start sceny: zgodna (8–13), zmieniona (4–7, 14–17), przerwana (1–3, 18–20) |
-| I Ching | ☯️ | abstrakt [X,Y] (k8 × k8) z przemianą metodą k88, osobno dla X i Y |
+| I Ching: heksagram | ☯️ Heksagram | jeden abstrakt [X,Y] (k8 × k8) bez przemiany |
+| I Ching: przemiana | ☯️ Przemiana | abstrakt [X,Y] i to, w co się zmienia (k88 osobno dla X i Y); dolna linia: „→ zmierza ku: …” albo „→ bez zmian: sytuacja trwa” |
 
 Typowe użycie: Pytanie → Hasło (o co chodzi) → Odchylenie (w którą stronę i jak mocno).
 

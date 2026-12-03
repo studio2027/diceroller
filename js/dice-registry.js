@@ -85,7 +85,8 @@ const diceRegistry = {
   'oracle-keyword':   { label: '', color: '#8a5a1e', type: 'word', iconText: '🔮', iconCaption: 'Hasło', wordTypeLabel: 'Hasło', roll: () => rollOracleKeyword() },
   'oracle-deviation': { label: '', color: '#4b5563', type: 'word', iconText: '⚖️', iconCaption: 'Odchylenie', wordTypeLabel: 'Odchylenie', roll: () => rollOracleDeviation() },
   'oracle-scene':     { label: '', color: '#6d28d9', type: 'word', iconText: '🎬', iconCaption: 'Scena', wordTypeLabel: 'Test sceny', roll: () => rollOracleScene() },
-  'oracle-iching':    { label: '', color: '#9f1239', type: 'word', iconText: '☯️', iconCaption: 'I Ching', wordTypeLabel: 'I Ching', roll: () => rollIching() },
+  'oracle-iching-single': { label: '', color: '#9f1239', type: 'word', iconText: '☯️', iconCaption: 'Heksagram', wordTypeLabel: 'I Ching: heksagram', roll: () => rollIchingSingle() },
+  'oracle-iching':    { label: '', color: '#6b0f2a', type: 'word', iconText: '☯️', iconCaption: 'Przemiana', wordTypeLabel: 'I Ching: przemiana', roll: () => rollIching() },
   'anyword': { label: '', color: '#4a4a70', type: 'word', iconText: '🔀', iconCaption: 'Dowolne', wordTypeLabel: '', roll: () => {
   const types = mixTypes;
   const type = types[Math.floor(Math.random() * types.length)];
@@ -125,14 +126,14 @@ const initialCreatorTemplates = [
   { sides: 'range', min: 0, max: 9, label: '0-9' },
   { sides: 'range', min: 0, max: 99, label: '00-99', pad: 2, color: '#3366cc' },
   { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' },
-  { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' }
+  { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching-single' }, { sides: 'oracle-iching' }
 ];
 
 const initialActivePool = [
   { sides: '3' }, { sides: '4' }, { sides: '5' }, { sides: '6' }, { sides: '6dots' },
   { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '20' }, { sides: '100' },
   { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' },
-  { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' },
+  { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching-single' }, { sides: 'oracle-iching' },
   { sides: 'fudge' }, { sides: 'fu' }, { sides: 'ed_bonus' }, { sides: 'ed_penalty' },
   { sides: 'ed_bonus_half' }, { sides: 'ed_penalty_half' }, { sides: 'ed_bonus_2_3' }, { sides: 'ed_penalty_2_3' }
 ];
