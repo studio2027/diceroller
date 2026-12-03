@@ -36,8 +36,8 @@ Kości słowne z danymi w `js/oracle.js`:
 
 | Kość | Ikona | Co losuje |
 | --- | --- | --- |
-| Pytanie | ❓ | losowy rodzaj elementu (k8) × pytanie (k6) |
-| Pytanie: Miejsce, Osoba, Frakcja, Przedmiot, Zdarzenie, Zagrożenie, Tajemnica, Społeczność | 📍 👤 👥 🗝️ 💥 ⚔️ 🔍 🏘️ | pytanie (k6) tylko o wybrany rodzaj elementu |
+| Pytanie | ❓ | losowy rodzaj elementu (k8) × pytanie (k10) |
+| Pytanie: Miejsce, Osoba, Frakcja, Przedmiot, Zdarzenie, Zagrożenie, Tajemnica, Społeczność | 📍 👤 👥 🗝️ 💥 ⚔️ 🔍 🏘️ | pytanie (k10) tylko o wybrany rodzaj elementu |
 | Hasło | 🔮 | jedno z 66 haseł (I Ching × Lenormand) z rdzeniem znaczenia |
 | Odchylenie | ⚖️ | rzut na odchylenie, skala standardowa k20 (od „znacznie dodatnie” do „znacznie ujemne”) |
 | Test sceny | 🎬 | k20 na start sceny: zgodna (8–13), zmieniona (4–7, 14–17), przerwana (1–3, 18–20) |
