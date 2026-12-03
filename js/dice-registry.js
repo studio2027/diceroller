@@ -11,6 +11,31 @@ function rollWord(table, explicitType = null) {
 // Mix: najpierw losuje tabelę (każda z równą szansą), potem słowo. Konsekwencje są poza Mixem.
 const mixTypes = ['place', 'item', 'person', 'verb', 'abstract', 'community', 'faction', 'phenomenon'];
 
+// Kości zbiorcze: losują jedno hasło z sumy haseł kilku tabel (każde hasło ma tę samą szansę),
+// więc większe tabele wypadają częściej. Wynik ma typ tabeli źródłowej, tak jak w Mixie.
+const unionDice = {
+  'motive':   { emoji: '🎯', caption: 'Motyw',   label: 'Motyw',   sources: ['abstract', 'verb'] },
+  'who':      { emoji: '🎭', caption: 'Kto?',    label: 'Kto?',    sources: ['person', 'faction', 'community'] },
+  'concrete': { emoji: '🧱', caption: 'Konkret', label: 'Konkret', sources: ['place', 'item', 'person'] }
+};
+function wordTableFor(key) {
+  return { place: places, item: items, person: people, verb: verbs, abstract: abstracts,
+           community: communities, faction: factions, phenomenon: phenomena }[key];
+}
+function rollUnion(sources) {
+  const total = sources.reduce((sum, k) => sum + wordTableFor(k).length, 0);
+  let i = Math.floor(Math.random() * total);
+  for (const k of sources) {
+    const t = wordTableFor(k);
+    if (i < t.length) {
+      const e = t[i];
+      const alternative = e.real ? `${e.real} / ${e.fantasy} / ${e.sf}` : e.alternative;
+      return { main: e.main, alternative, type: k };
+    }
+    i -= t.length;
+  }
+}
+
 // --- CENTRAL REGISTRY ---
 const diceRegistry = {
   '3': {
@@ -93,6 +118,13 @@ const diceRegistry = {
   }}
 };
 
+Object.entries(unionDice).forEach(([key, d]) => {
+  diceRegistry[key] = {
+    label: '', color: '#3f4a63', type: 'word', iconText: d.emoji, iconCaption: d.caption,
+    wordTypeLabel: d.label, roll: () => rollUnion(d.sources)
+  };
+});
+
 // Pytania zawężone do jednego rodzaju elementu (Miejsce, Osoba…), w kolejności oracleQuestions.
 const oracleQuestionDice = [
   { emoji: '📍', short: 'Miejsce' },
@@ -124,14 +156,14 @@ const initialCreatorTemplates = [
   { sides: '7' }, { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '16' }, { sides: '20' }, { sides: '100' }, { sides: '1000' },
   { sides: 'range', min: 0, max: 9, label: '0-9' },
   { sides: 'range', min: 0, max: 99, label: '00-99', pad: 2, color: '#3366cc' },
-  { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' },
+  { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' }, { sides: 'motive' }, { sides: 'who' }, { sides: 'concrete' },
   { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching-single' }, { sides: 'oracle-iching' }
 ];
 
 const initialActivePool = [
   { sides: '3' }, { sides: '4' }, { sides: '5' }, { sides: '6' }, { sides: '6dots' },
   { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '20' }, { sides: '100' },
-  { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' },
+  { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' }, { sides: 'motive' }, { sides: 'who' }, { sides: 'concrete' },
   { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching-single' }, { sides: 'oracle-iching' },
   { sides: 'fudge' }, { sides: 'fu' }, { sides: 'ed_bonus' }, { sides: 'ed_penalty' },
   { sides: 'ed_bonus_half' }, { sides: 'ed_penalty_half' }, { sides: 'ed_bonus_2_3' }, { sides: 'ed_penalty_2_3' }

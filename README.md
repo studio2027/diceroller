@@ -62,6 +62,17 @@ Hasła zależne od settingu mają zamiast jednej alternatywy trzy warianty: `rea
 🔀 Dowolne (Mix) losuje najpierw tabelę (miejsce, przedmiot, postać, czasownik, abstrakt, społeczność, frakcja,
 zjawisko – każda z równą szansą), a potem słowo; konsekwencje są poza Mixem.
 
+## Kości zbiorcze
+
+Losują jedno hasło z sumy haseł kilku tabel (każde hasło ma tę samą szansę, więc większe tabele wypadają częściej);
+wynik pokazuje tabelę źródłową. Definicje w stałej `unionDice` w `js/dice-registry.js`:
+
+| Kość | Zbiór | Haseł |
+| --- | --- | --- |
+| 🎯 Motyw | Abstrakt + Czasownik | 164 |
+| 🎭 Kto? | Postać + Frakcja + Społeczność | 172 |
+| 🧱 Konkret | Miejsce + Przedmiot + Postać | 300 |
+
 ## Zestaw „Wyrocznia”
 
 Kości słowne z danymi w `js/oracle.js`:

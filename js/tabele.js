@@ -1,6 +1,13 @@
 // Strona „Tabele i opisy kości”: buduje treść z tych samych danych co aplikacja
 // (js/words.js, js/oracle.js, js/dice-registry.js).
 
+// Odmiana: 1 hasło, 2–4 hasła (poza 12–14), reszta haseł.
+function hasel(n) {
+  if (n === 1) return '1 hasło';
+  const d = n % 10, dd = n % 100;
+  return `${n} ${d >= 2 && d <= 4 && !(dd >= 12 && dd <= 14) ? 'hasła' : 'haseł'}`;
+}
+
 function esc(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
@@ -92,7 +99,7 @@ special.push(section('i-ching', 'oracle-iching-single', 'I Ching: heksagram i pr
   ichingGrid.map((row, x) => `<tr><td class="num">${x + 1}</td>${row.map(h => `<td><small>${h.n}</small><br>${h.words.map(esc).join('<br>')}</td>`).join('')}</tr>`).join('') +
   `</tbody></table></details>`));
 
-special.push(section('haslo', 'oracle-keyword', 'Hasło', `${oracleKeywords.length} haseł I Ching × Lenormand – tylko w kreatorze`,
+special.push(section('haslo', 'oracle-keyword', 'Hasło', `${hasel(oracleKeywords.length)} I Ching × Lenormand – tylko w kreatorze`,
   `<p>Obraz-symbol z gotowym znaczeniem (rdzeniem). Działa podobnie jak para kości Dowolne + Abstrakt, ale połączenie obrazu i znaczenia jest stałe. Nie ma jej w domyślnej puli – dodasz ją z kreatora.</p>` +
   `<details><summary>Pokaż wszystkie hasła</summary>${wordTable(oracleKeywords.map(k => ({ main: k.main, alternative: k.core })), 'Hasło', 'Rdzeń znaczenia')}</details>`));
 
@@ -100,6 +107,19 @@ special.push(section('mix', 'anyword', 'Dowolne (Mix)', `${mixTypes.length} tabe
   `<p>Najpierw losuje tabelę – każda ma równą szansę, niezależnie od liczby haseł – a potem słowo z tej tabeli.
    Wynik pokazuje, z której tabeli pochodzi. Losuje z: ${mixTypes.map(k => `${badge(k)} ${esc(diceRegistry[k].wordTypeLabel)}`).join(', ')}.
    Konsekwencje są poza Mixem.</p>`));
+
+const tableNames = { place: 'Miejsce', item: 'Przedmiot', person: 'Postać', verb: 'Czasownik', abstract: 'Abstrakt',
+  community: 'Społeczność', faction: 'Frakcja', phenomenon: 'Zjawisko' };
+special.push(Object.entries(unionDice).map(([key, d]) => {
+  const total = d.sources.reduce((sum, k) => sum + wordTableFor(k).length, 0);
+  const parts = d.sources.map(k => {
+    const n = wordTableFor(k).length;
+    return `${badge(k)} ${esc(tableNames[k])} (${hasel(n)}, ok. ${Math.round(100 * n / total)}%)`;
+  }).join(', ');
+  return section(`zbiorcza-${key}`, key, d.label, `kość zbiorcza, ${hasel(total)}`,
+    `<p>Losuje jedno hasło z sumy haseł kilku tabel – każde hasło ma tę samą szansę, więc większe tabele wypadają częściej.
+     Wynik pokazuje, z której tabeli pochodzi. Zbiór: ${parts}.</p>`);
+}).join(''));
 
 special.push(section('konsekwencje', 'consequence', 'Konsekwencja', '8 aspektów',
   `<p>Osobna kość do testów: mówi, <em>czego dotyczy</em> skutek porażki albo sukcesu. Nie należy do kości odpowiedzi i nie trafia do Mixu.</p>` +
@@ -121,7 +141,7 @@ const answerTables = [
 
 document.getElementById('tables').innerHTML = answerTables.map(([id, key, title, data, note]) => {
   const s = diceScheme(data.length);
-  const meta = `${data.length} haseł, ${s.label}${note ? ' – ' + note : ''}`;
+  const meta = `${hasel(data.length)}, ${s.label}${note ? ' – ' + note : ''}`;
   return section(id, key, title, meta, `<details><summary>Pokaż tabelę</summary>${wordTable(data, title)}</details>`);
 }).join('');
 
