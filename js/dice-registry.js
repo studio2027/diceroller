@@ -8,7 +8,7 @@ function rollWord(table, explicitType = null) {
   return { main: picked.main, alternative, type: explicitType };
 }
 
-// Mix: najpierw losuje tabelę (każda z równą szansą), potem słowo. Konsekwencje i stare rzeczowniki są poza Mixem.
+// Mix: najpierw losuje tabelę (każda z równą szansą), potem słowo. Konsekwencje są poza Mixem.
 const mixTypes = ['place', 'item', 'person', 'verb', 'abstract', 'community', 'faction', 'phenomenon'];
 
 // --- CENTRAL REGISTRY ---
@@ -70,7 +70,6 @@ const diceRegistry = {
   '100': { label: 'k100', color: '#3366cc', type: 'standard', roll: () => rollInt(100), styleBtn: 'border-radius: 50% 50% 50% 50% / 60% 40% 60% 40%; padding: 17px 22px;', styleChip: 'border-radius: 50% 50% 50% 50% / 60% 40% 60% 40%; padding: 8px 14px;' },
   '1000': { label: 'k1000', color: '#8b6b4a', type: 'standard', roll: () => rollInt(1000), styleBtn: 'border-radius: 50% 50% 50% 50% / 40% 60% 40% 60%; padding: 17px 22px;', styleChip: 'border-radius: 50% 50% 50% 50% / 40% 60% 40% 60%; padding: 8px 14px;' },
   'range': { label: '0-9', color: '#dd7733', type: 'range', styleBtn: 'border-radius: 16px; padding: 15px 20px;', styleChip: 'border-radius: 12px; padding: 6px 10px;', roll: (item) => { const min = item.min ?? 0; const max = item.max ?? 9; const val = Math.floor(Math.random() * (max - min + 1)) + min; return (item.pad && item.pad > 1) ? String(val).padStart(item.pad, '0') : String(val); } },
-  'noun': { label: '', color: '#3d8b6b', type: 'word', iconText: '📦', iconCaption: 'Rzeczownik', wordTypeLabel: 'Rzeczownik', roll: () => rollWord(nouns, 'noun') },
   'verb': { label: '', color: '#c2632f', type: 'word', iconText: '🏃', iconCaption: 'Czasownik', wordTypeLabel: 'Czasownik', roll: () => rollWord(verbs, 'verb') },
   'abstract': { label: '', color: '#7a4fae', type: 'word', iconText: '💭', iconCaption: 'Abstrakt', wordTypeLabel: 'Abstrakt', roll: () => rollWord(abstracts, 'abstract') },
   'place': { label: '', color: '#1d6fa5', type: 'word', iconText: '📍', iconCaption: 'Miejsce', wordTypeLabel: 'Miejsce', roll: () => rollWord(places, 'place') },
@@ -125,7 +124,7 @@ const initialCreatorTemplates = [
   { sides: '7' }, { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '16' }, { sides: '20' }, { sides: '100' }, { sides: '1000' },
   { sides: 'range', min: 0, max: 9, label: '0-9' },
   { sides: 'range', min: 0, max: 99, label: '00-99', pad: 2, color: '#3366cc' },
-  { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' },
+  { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' },
   { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching-single' }, { sides: 'oracle-iching' }
 ];
 

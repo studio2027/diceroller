@@ -99,7 +99,7 @@ special.push(section('haslo', 'oracle-keyword', 'Hasło', `${oracleKeywords.leng
 special.push(section('mix', 'anyword', 'Dowolne (Mix)', `${mixTypes.length} tabel`,
   `<p>Najpierw losuje tabelę – każda ma równą szansę, niezależnie od liczby haseł – a potem słowo z tej tabeli.
    Wynik pokazuje, z której tabeli pochodzi. Losuje z: ${mixTypes.map(k => `${badge(k)} ${esc(diceRegistry[k].wordTypeLabel)}`).join(', ')}.
-   Konsekwencje i stare rzeczowniki są poza Mixem.</p>`));
+   Konsekwencje są poza Mixem.</p>`));
 
 special.push(section('konsekwencje', 'consequence', 'Konsekwencja', '8 aspektów',
   `<p>Osobna kość do testów: mówi, <em>czego dotyczy</em> skutek porażki albo sukcesu. Nie należy do kości odpowiedzi i nie trafia do Mixu.</p>` +
@@ -116,14 +116,13 @@ const answerTables = [
   ['abstrakt', 'abstract', 'Abstrakt', abstracts, 'alternatywa to przewrotka'],
   ['spolecznosc', 'community', 'Społeczność', communities, ''],
   ['frakcja', 'faction', 'Frakcja', factions, ''],
-  ['zjawisko', 'phenomenon', 'Zjawisko', phenomena, 'w skali sceny, bez pogody'],
-  ['rzeczownik', 'noun', 'Rzeczownik (stara kość)', nouns, 'tylko w kreatorze, zastąpiona przez Miejsce i Przedmiot']
+  ['zjawisko', 'phenomenon', 'Zjawisko', phenomena, 'w skali sceny, bez pogody']
 ];
 
 document.getElementById('tables').innerHTML = answerTables.map(([id, key, title, data, note]) => {
   const s = diceScheme(data.length);
   const meta = `${data.length} haseł, ${s.label}${note ? ' – ' + note : ''}`;
-  return section(id, key, title, meta, `<details><summary>Pokaż tabelę</summary>${wordTable(data, title.replace(' (stara kość)', ''))}</details>`);
+  return section(id, key, title, meta, `<details><summary>Pokaż tabelę</summary>${wordTable(data, title)}</details>`);
 }).join('');
 
 // --- Spis treści ---

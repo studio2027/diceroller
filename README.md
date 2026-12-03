@@ -12,7 +12,7 @@ tabele.html           strona „Tabele i opisy kości”
 css/style.css         style aplikacji
 css/tabele.css        style strony z tabelami
 js/
-  words.js            tabele słów (miejsca, przedmioty, postaci, rzeczowniki, czasowniki, abstrakty, konsekwencje, społeczności, frakcje, zjawiska)
+  words.js            tabele słów (miejsca, przedmioty, postaci, czasowniki, abstrakty, konsekwencje, społeczności, frakcje, zjawiska)
   oracle.js           zestaw „Wyrocznia”: pytania, hasła, odchylenie, test sceny, I Ching
   dice-svg.js         generatory ikon SVG kości + render wyników słownych
   dice-registry.js    rejestr kości (diceRegistry), szablony kreatora, domyślna pula
@@ -42,7 +42,7 @@ Trzy kości odpowiedzi po 100 haseł (k100), dane w `js/words.js`, ułożone w g
 - 👤 Postać – role, a nie zawody z jednej epoki (strażnik, przemytnik, uczony, kapłan…) oraz istoty
 
 Hasła zależne od settingu mają warianty realny / fantasy / SF, np. „stacja – dworzec / stacja dyliżansów / terminal promów”.
-Te kości zastępują 📦 Rzeczownik: stara kość jest nadal w kreatorze, ale nie ma jej w domyślnej puli ani w Mixie.
+Te kości zastąpiły dawną kość 📦 Rzeczownik (usuniętą; jej hasła są w nowych tabelach albo pominięte celowo – pogoda, skala świata, zbyt ogólne).
 
 ## Społeczności i frakcje
 
@@ -60,7 +60,7 @@ Hasła zależne od settingu mają zamiast jednej alternatywy trzy warianty: `rea
 (np. „zjawa – przywidzenie / duch / hologram”); wynik pokazuje wszystkie trzy.
 
 🔀 Dowolne (Mix) losuje najpierw tabelę (miejsce, przedmiot, postać, czasownik, abstrakt, społeczność, frakcja,
-zjawisko – każda z równą szansą), a potem słowo; konsekwencje i stare rzeczowniki są poza Mixem.
+zjawisko – każda z równą szansą), a potem słowo; konsekwencje są poza Mixem.
 
 ## Zestaw „Wyrocznia”
 
