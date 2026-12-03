@@ -68,6 +68,8 @@ const diceRegistry = {
   'noun': { label: '', color: '#3d8b6b', type: 'word', iconText: '📦', iconCaption: 'Rzeczownik', wordTypeLabel: 'Rzeczownik', roll: () => rollWord(nouns, 'noun') },
   'verb': { label: '', color: '#c2632f', type: 'word', iconText: '🏃', iconCaption: 'Czasownik', wordTypeLabel: 'Czasownik', roll: () => rollWord(verbs, 'verb') },
   'abstract': { label: '', color: '#7a4fae', type: 'word', iconText: '💭', iconCaption: 'Abstrakt', wordTypeLabel: 'Abstrakt', roll: () => rollWord(abstracts, 'abstract') },
+  'community': { label: '', color: '#2d6a4f', type: 'word', iconText: '🏘️', iconCaption: 'Społeczność', wordTypeLabel: 'Społeczność', roll: () => rollWord(communities, 'community') },
+  'faction': { label: '', color: '#7c3a2d', type: 'word', iconText: '👥', iconCaption: 'Frakcja', wordTypeLabel: 'Frakcja', roll: () => rollWord(factions, 'faction') },
   'consequence': { label: '', color: '#b91c1c', type: 'word', iconText: '⚠️', iconCaption: 'Konsekwencja', wordTypeLabel: 'Konsekwencja', roll: () => rollWord(consequences, 'consequence') },
   // Zestaw „Wyrocznia” (dane i losowania w js/oracle.js)
   'oracle-question':  { label: '', color: '#2f6f8f', type: 'word', iconText: '❓', iconCaption: 'Pytanie', wordTypeLabel: 'Pytanie', roll: () => rollOracleQuestion() },
@@ -76,7 +78,8 @@ const diceRegistry = {
   'oracle-scene':     { label: '', color: '#6d28d9', type: 'word', iconText: '🎬', iconCaption: 'Scena', wordTypeLabel: 'Test sceny', roll: () => rollOracleScene() },
   'oracle-iching':    { label: '', color: '#9f1239', type: 'word', iconText: '☯️', iconCaption: 'I Ching', wordTypeLabel: 'I Ching', roll: () => rollIching() },
   'anyword': { label: '', color: '#4a4a70', type: 'word', iconText: '🔀', iconCaption: 'Dowolne', wordTypeLabel: '', roll: () => {
-  const types = ['noun', 'verb', 'abstract',];
+  // Mix: najpierw losuje tabelę (każda z równą szansą), potem słowo. Konsekwencje są poza Mixem.
+  const types = ['noun', 'verb', 'abstract', 'community', 'faction'];
   const type = types[Math.floor(Math.random() * types.length)];
   return diceRegistry[type].roll();
   }}
@@ -113,14 +116,14 @@ const initialCreatorTemplates = [
   { sides: '7' }, { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '16' }, { sides: '20' }, { sides: '100' }, { sides: '1000' },
   { sides: 'range', min: 0, max: 9, label: '0-9' },
   { sides: 'range', min: 0, max: 99, label: '00-99', pad: 2, color: '#3366cc' },
-  { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'consequence' }, { sides: 'anyword' },
+  { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'consequence' }, { sides: 'anyword' },
   { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' }
 ];
 
 const initialActivePool = [
   { sides: '3' }, { sides: '4' }, { sides: '5' }, { sides: '6' }, { sides: '6dots' },
   { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '20' }, { sides: '100' },
-  { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'consequence' }, { sides: 'anyword' },
+  { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'consequence' }, { sides: 'anyword' },
   { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' },
   { sides: 'fudge' }, { sides: 'fu' }, { sides: 'ed_bonus' }, { sides: 'ed_penalty' },
   { sides: 'ed_bonus_half' }, { sides: 'ed_penalty_half' }, { sides: 'ed_bonus_2_3' }, { sides: 'ed_penalty_2_3' }

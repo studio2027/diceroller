@@ -10,7 +10,7 @@ Brak bundlera, Node'a i zależności.
 index.html            szkielet HTML
 css/style.css         wszystkie style
 js/
-  words.js            tabele słów (rzeczowniki, czasowniki, abstrakty, konsekwencje)
+  words.js            tabele słów (rzeczowniki, czasowniki, abstrakty, konsekwencje, społeczności, frakcje)
   oracle.js           zestaw „Wyrocznia”: pytania, hasła, odchylenie, test sceny, I Ching
   dice-svg.js         generatory ikon SVG kości + render wyników słownych
   dice-registry.js    rejestr kości (diceRegistry), szablony kreatora, domyślna pula
@@ -29,6 +29,16 @@ js/
   (i ewentualnie do `initialCreatorTemplates` / `initialActivePool`).
   Dla kości SVG dopisz generator w `js/dice-svg.js`.
 - Chcesz dodać nowe słowa? Edytuj `js/words.js`.
+
+## Społeczności i frakcje
+
+Dwie kości odpowiedzi, po 36 haseł (kolejność k6×k6), dane w `js/words.js`:
+
+- 🏘️ Społeczność – gdzie i jak ludzie żyją razem (wioska, kamienica, załoga statku, fandom…)
+- 👥 Frakcja – grupa zorganizowana wokół celu (gildia, przemytnicy, tajna policja, rebelianci…)
+
+Mają te same emoji co kości pytań ?🏘️ i ?👥, tylko bez znaku „?”. 🔀 Dowolne (Mix) losuje najpierw tabelę
+(rzeczownik, czasownik, abstrakt, społeczność, frakcja – każda z równą szansą), a potem słowo; konsekwencje są poza Mixem.
 
 ## Zestaw „Wyrocznia”
 
