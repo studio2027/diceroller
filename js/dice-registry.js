@@ -132,7 +132,7 @@ const initialActivePool = [
   { sides: '3' }, { sides: '4' }, { sides: '5' }, { sides: '6' }, { sides: '6dots' },
   { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '20' }, { sides: '100' },
   { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' },
-  { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' },
+  { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' },
   { sides: 'fudge' }, { sides: 'fu' }, { sides: 'ed_bonus' }, { sides: 'ed_penalty' },
   { sides: 'ed_bonus_half' }, { sides: 'ed_penalty_half' }, { sides: 'ed_bonus_2_3' }, { sides: 'ed_penalty_2_3' }
 ];

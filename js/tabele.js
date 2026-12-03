@@ -89,8 +89,8 @@ special.push(section('i-ching', 'oracle-iching', 'I Ching', 'k8 × k8 z przemian
   ichingGrid.map((row, x) => `<tr><td class="num">${x + 1}</td>${row.map(h => `<td><small>${h.n}</small><br>${h.words.map(esc).join('<br>')}</td>`).join('')}</tr>`).join('') +
   `</tbody></table></details>`));
 
-special.push(section('haslo', 'oracle-keyword', 'Hasło', `${oracleKeywords.length} haseł I Ching × Lenormand`,
-  `<p>Obraz-symbol z gotowym znaczeniem (rdzeniem). Działa podobnie jak para kości Miejsce/Przedmiot + Abstrakt, ale połączenie obrazu i znaczenia jest stałe.</p>` +
+special.push(section('haslo', 'oracle-keyword', 'Hasło', `${oracleKeywords.length} haseł I Ching × Lenormand – tylko w kreatorze`,
+  `<p>Obraz-symbol z gotowym znaczeniem (rdzeniem). Działa podobnie jak para kości Dowolne + Abstrakt, ale połączenie obrazu i znaczenia jest stałe. Nie ma jej w domyślnej puli – dodasz ją z kreatora.</p>` +
   `<details><summary>Pokaż wszystkie hasła</summary>${wordTable(oracleKeywords.map(k => ({ main: k.main, alternative: k.core })), 'Hasło', 'Rdzeń znaczenia')}</details>`));
 
 special.push(section('mix', 'anyword', 'Dowolne (Mix)', `${mixTypes.length} tabel`,
