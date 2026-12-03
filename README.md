@@ -10,7 +10,7 @@ Brak bundlera, Node'a i zależności.
 index.html            szkielet HTML
 css/style.css         wszystkie style
 js/
-  words.js            tabele słów (rzeczowniki, czasowniki, abstrakty, konsekwencje, społeczności, frakcje)
+  words.js            tabele słów (rzeczowniki, czasowniki, abstrakty, konsekwencje, społeczności, frakcje, zjawiska)
   oracle.js           zestaw „Wyrocznia”: pytania, hasła, odchylenie, test sceny, I Ching
   dice-svg.js         generatory ikon SVG kości + render wyników słownych
   dice-registry.js    rejestr kości (diceRegistry), szablony kreatora, domyślna pula
@@ -37,8 +37,16 @@ Dwie kości odpowiedzi, po 36 haseł (kolejność k6×k6), dane w `js/words.js`:
 - 🏘️ Społeczność – gdzie i jak ludzie żyją razem (wioska, kamienica, załoga statku, fandom…)
 - 👥 Frakcja – grupa zorganizowana wokół celu (gildia, przemytnicy, tajna policja, rebelianci…)
 
-Mają te same emoji co kości pytań ?🏘️ i ?👥, tylko bez znaku „?”. 🔀 Dowolne (Mix) losuje najpierw tabelę
-(rzeczownik, czasownik, abstrakt, społeczność, frakcja – każda z równą szansą), a potem słowo; konsekwencje są poza Mixem.
+Mają te same emoji co kości pytań ?🏘️ i ?👥, tylko bez znaku „?”.
+
+## Zjawiska
+
+🌀 Zjawisko – 48 zjawisk w skali sceny, bez pogody (kolejność k8×k6), np. przeciąg, echo, zapadlisko, skażenie.
+Hasła zależne od settingu mają zamiast jednej alternatywy trzy warianty: `real` / `fantasy` / `sf`
+(np. „zjawa – przywidzenie / duch / hologram”); wynik pokazuje wszystkie trzy.
+
+🔀 Dowolne (Mix) losuje najpierw tabelę (rzeczownik, czasownik, abstrakt, społeczność, frakcja, zjawisko –
+każda z równą szansą), a potem słowo; konsekwencje są poza Mixem.
 
 ## Zestaw „Wyrocznia”
 
