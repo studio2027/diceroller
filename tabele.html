@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📖 Tabele i opisy kości – Generator rzutów kośćmi</title>
+  <link rel="stylesheet" href="css/tabele.css?v=2026120308" />
+</head>
+<body>
+<main class="doc">
+  <a class="back-link" href="index.html">← wróć do kości</a>
+  <h1>📖 Tabele i opisy kości</h1>
+  <p class="lead">Treść wszystkich kości słownych i opis tych, które działają inaczej niż zwykła kość.
+    Strona czyta te same pliki danych co aplikacja, więc zawsze pokazuje aktualne tabele.</p>
+
+  <nav class="toc" id="toc"></nav>
+
+  <section id="jak-uzywac">
+    <h2>Jak tego używać</h2>
+    <ol>
+      <li><strong>Zadaj pytanie</strong> – własne albo wylosowane kością pytań (❓ albo zawężoną, np. ?👤 Osoba).</li>
+      <li><strong>Wylosuj odpowiedź</strong> kością, która pasuje do pytania: 📍 gdzie, 🗝️ co, 👤 kto, 🏃 co się dzieje, 💭 o co chodzi.
+        Gdy nie wiesz którą, rzuć 🔀 Dowolne.</li>
+      <li><strong>Ustal kierunek i siłę</strong> kością ⚖️ Odchylenie – czy wynik jest lepszy, czy gorszy od oczekiwanego, i jak bardzo.</li>
+    </ol>
+    <p class="note">Hasła oznaczone trzema wariantami (<span class="tag">realny</span> <span class="tag">fantasy</span> <span class="tag">SF</span>)
+      mają różną formę w zależności od settingu – wybierz tę, która pasuje do Twojej gry.</p>
+  </section>
+
+  <section id="nietypowe">
+    <h2>Kości nietypowe</h2>
+    <div id="special"></div>
+  </section>
+
+  <section id="tabele">
+    <h2>Tabele odpowiedzi</h2>
+    <div id="tables"></div>
+  </section>
+</main>
+
+<script src="js/words.js?v=2026120308"></script>
+<script src="js/oracle.js?v=2026120308"></script>
+<script src="js/dice-svg.js?v=2026120308"></script>
+<script src="js/dice-registry.js?v=2026120308"></script>
+<script src="js/tabele.js?v=2026120308"></script>
+</body>
+</html>

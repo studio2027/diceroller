@@ -8,7 +8,9 @@ Brak bundlera, Node'a i zależności.
 
 ```
 index.html            szkielet HTML
-css/style.css         wszystkie style
+tabele.html           strona „Tabele i opisy kości”
+css/style.css         style aplikacji
+css/tabele.css        style strony z tabelami
 js/
   words.js            tabele słów (miejsca, przedmioty, postaci, rzeczowniki, czasowniki, abstrakty, konsekwencje, społeczności, frakcje, zjawiska)
   oracle.js           zestaw „Wyrocznia”: pytania, hasła, odchylenie, test sceny, I Ching
@@ -18,6 +20,7 @@ js/
   pool.js             pula kości, edytor/kreator, przeciąganie, kolorowanie
   panels.js           tacki z wynikami: tworzenie, rzut, przerzut
   main.js             inicjalizacja aplikacji
+  tabele.js           buduje stronę z tabelami z danych powyżej
 ```
 
 ## Ważne
@@ -75,6 +78,13 @@ Kości słowne z danymi w `js/oracle.js`:
 Typowe użycie: Pytanie → Hasło (o co chodzi) → Odchylenie (w którą stronę i jak mocno).
 
 Kości słowne mają emoji z podpisem (`iconText` + `iconCaption` w rejestrze); kości pytań mają przed emoji znak „?” (`iconPrefix`), a pełna nazwa pokazuje się po najechaniu kursorem.
+
+## Strona „Tabele i opisy kości”
+
+`tabele.html` (link „📖 tabele i opisy kości” na stronie głównej) pokazuje treść wszystkich kości słownych
+i opis kości nietypowych (pytania, odchylenie, test sceny, I Ching z przemianą, hasło, Mix, konsekwencje).
+Strona buduje się w `js/tabele.js` z tych samych plików danych co aplikacja, więc nie trzeba jej osobno aktualizować.
+Lista tabel w Mixie jest w stałej `mixTypes` w `js/dice-registry.js`.
 
 ## Wersjonowanie plików
 

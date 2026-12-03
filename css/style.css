@@ -43,8 +43,10 @@ body.paint-mode .color-palette-popover {
 .editor-toggle-row {
   display: flex;
   justify-content: flex-start;
+  gap: 8px;
   margin-bottom: 12px;
 }
+.help-link { text-decoration: none; display: inline-flex; align-items: center; }
 .editor-toggle-btn {
   background: #3a3a58;
   border: 1px solid #6a6a90;

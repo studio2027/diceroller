@@ -8,6 +8,9 @@ function rollWord(table, explicitType = null) {
   return { main: picked.main, alternative, type: explicitType };
 }
 
+// Mix: najpierw losuje tabelę (każda z równą szansą), potem słowo. Konsekwencje i stare rzeczowniki są poza Mixem.
+const mixTypes = ['place', 'item', 'person', 'verb', 'abstract', 'community', 'faction', 'phenomenon'];
+
 // --- CENTRAL REGISTRY ---
 const diceRegistry = {
   '3': {
@@ -84,8 +87,7 @@ const diceRegistry = {
   'oracle-scene':     { label: '', color: '#6d28d9', type: 'word', iconText: '🎬', iconCaption: 'Scena', wordTypeLabel: 'Test sceny', roll: () => rollOracleScene() },
   'oracle-iching':    { label: '', color: '#9f1239', type: 'word', iconText: '☯️', iconCaption: 'I Ching', wordTypeLabel: 'I Ching', roll: () => rollIching() },
   'anyword': { label: '', color: '#4a4a70', type: 'word', iconText: '🔀', iconCaption: 'Dowolne', wordTypeLabel: '', roll: () => {
-  // Mix: najpierw losuje tabelę (każda z równą szansą), potem słowo. Konsekwencje i stare rzeczowniki są poza Mixem.
-  const types = ['place', 'item', 'person', 'verb', 'abstract', 'community', 'faction', 'phenomenon'];
+  const types = mixTypes;
   const type = types[Math.floor(Math.random() * types.length)];
   return diceRegistry[type].roll();
   }}

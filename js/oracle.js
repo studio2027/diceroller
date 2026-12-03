@@ -18,11 +18,11 @@ const oracleDeviation = [
 
 // Test sceny: odchylenie na k20 rzucone na początku sceny.
 const oracleScene = [
-  { max: 3,  main: 'Scena przerwana', alt: 'dzieje się coś innego: Pytanie (zdarzenie) + Hasło' },
-  { max: 7,  main: 'Scena zmieniona', alt: 'coś jest inaczej: rzuć Hasło i zapytaj, co' },
+  { max: 3,  main: 'Scena przerwana', alt: 'dzieje się coś innego: ?💥 Zdarzenie + odpowiedź' },
+  { max: 7,  main: 'Scena zmieniona', alt: 'coś jest inaczej: wylosuj odpowiedź i zapytaj, co' },
   { max: 13, main: 'Scena zgodna z oczekiwaniem', alt: 'graj tak, jak planowałeś' },
-  { max: 17, main: 'Scena zmieniona', alt: 'coś jest inaczej: rzuć Hasło i zapytaj, co' },
-  { max: 20, main: 'Scena przerwana', alt: 'dzieje się coś innego: Pytanie (zdarzenie) + Hasło' }
+  { max: 17, main: 'Scena zmieniona', alt: 'coś jest inaczej: wylosuj odpowiedź i zapytaj, co' },
+  { max: 20, main: 'Scena przerwana', alt: 'dzieje się coś innego: ?💥 Zdarzenie + odpowiedź' }
 ];
 
 // Abstrakty I Ching: ichingGrid[X-1][Y-1] = { n: numer chiński, words: [3 słowa] }.

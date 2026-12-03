@@ -1,0 +1,31 @@
+* { box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+body { background: #1e1e2f; color: #e6e6f5; margin: 0; padding: 24px 16px 64px; line-height: 1.55; }
+.doc { max-width: 920px; margin: 0 auto; }
+h1 { font-size: 1.8rem; margin: 12px 0 8px; }
+h2 { font-size: 1.35rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #3a3a58; }
+h3 { font-size: 1.1rem; margin: 28px 0 8px; display: flex; align-items: center; gap: 10px; }
+a { color: #9fc4ff; }
+.lead { color: #b8b8d0; }
+.back-link { display: inline-block; text-decoration: none; background: #3a3a58; border: 1px solid #6a6a90; border-radius: 20px; padding: 6px 14px; color: #f0f0ff; font-weight: 700; font-size: 0.85rem; }
+.back-link:hover { background: #4a4a70; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 8px; }
+.toc a { text-decoration: none; background: #2a2a42; border: 1px solid #44446a; border-radius: 14px; padding: 4px 10px; font-size: 0.85rem; color: #dcdcf5; }
+.toc a:hover { background: #3a3a58; }
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 2.2em; height: 2.2em; padding: 0 6px; border-radius: 8px; font-size: 1rem; color: #fff; font-weight: 800; }
+.meta { color: #9a9ab8; font-size: 0.85rem; font-weight: 400; }
+.note { background: #26263c; border-left: 3px solid #6a6a90; padding: 8px 12px; color: #c8c8e0; font-size: 0.92rem; }
+.tag { display: inline-block; font-size: 0.75rem; padding: 1px 7px; border-radius: 10px; background: #3a3a58; color: #e6e6f5; }
+.tag.real { background: #2f5d50; } .tag.fantasy { background: #5b3a7a; } .tag.sf { background: #2a4f7a; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 0.92rem; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #30304a; vertical-align: top; }
+th { background: #2a2a42; color: #f0f0ff; font-weight: 700; position: sticky; top: 0; }
+td.num { color: #9a9ab8; width: 3.5em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.main { font-weight: 700; }
+td .v { display: block; }
+td .v .tag { margin-right: 6px; min-width: 3.8em; text-align: center; }
+.grid8 td { text-align: center; font-size: 0.8rem; }
+.grid8 td small { color: #9a9ab8; }
+ul.qs { margin: 4px 0 12px; padding-left: 1.4em; }
+details { margin: 6px 0 14px; }
+summary { cursor: pointer; color: #b8c8ff; font-size: 0.92rem; }
+@media (max-width: 600px) { body { padding: 16px 10px 48px; } table { font-size: 0.85rem; } th, td { padding: 4px 5px; } }

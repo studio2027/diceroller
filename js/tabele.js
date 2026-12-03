@@ -1,0 +1,129 @@
+// Strona „Tabele i opisy kości”: buduje treść z tych samych danych co aplikacja
+// (js/words.js, js/oracle.js, js/dice-registry.js).
+
+function esc(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
+// Ikona kości tak, jak w aplikacji: kolor, emoji i ewentualny prefiks „?”.
+function badge(key) {
+  const c = diceRegistry[key];
+  if (!c) return '';
+  return `<span class="badge" style="background:${c.color}">${esc(c.iconPrefix || '')}${c.iconText || ''}</span>`;
+}
+
+// Numeracja wierszy zależna od wielkości tabeli, tak żeby dało się rzucać kośćmi papierowymi.
+function diceScheme(n) {
+  if (n === 100) return { label: 'k100', num: i => String(i + 1) };
+  if (n === 64) return { label: 'k8×k8', num: i => `${Math.floor(i / 8) + 1}${(i % 8) + 1}` };
+  if (n === 48) return { label: 'k8×k6', num: i => `${Math.floor(i / 6) + 1}${(i % 6) + 1}` };
+  if (n === 36) return { label: 'k6×k6', num: i => `${Math.floor(i / 6) + 1}${(i % 6) + 1}` };
+  if (n === 8) return { label: 'k8', num: i => String(i + 1) };
+  return { label: `1–${n}`, num: i => String(i + 1) };
+}
+
+function variantsHtml(entry) {
+  if (entry.real) {
+    return `<span class="v"><span class="tag real">realny</span>${esc(entry.real)}</span>` +
+           `<span class="v"><span class="tag fantasy">fantasy</span>${esc(entry.fantasy)}</span>` +
+           `<span class="v"><span class="tag sf">SF</span>${esc(entry.sf)}</span>`;
+  }
+  return esc(entry.alternative || '');
+}
+
+function wordTable(table, firstHeader, secondHeader = 'Alternatywa albo warianty') {
+  const s = diceScheme(table.length);
+  const rows = table.map((e, i) => `<tr><td class="num">${s.num(i)}</td><td class="main">${esc(e.main)}</td><td>${variantsHtml(e)}</td></tr>`).join('');
+  return `<table><thead><tr><th>${s.label}</th><th>${esc(firstHeader)}</th><th>${esc(secondHeader)}</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function section(id, key, title, metaText, bodyHtml) {
+  return `<h3 id="${id}">${badge(key)}<span>${esc(title)} <span class="meta">${esc(metaText)}</span></span></h3>${bodyHtml}`;
+}
+
+function rangeRows(table) {
+  let from = 1;
+  return table.map(r => {
+    const range = from === r.max ? `${r.max}` : `${from}–${r.max}`;
+    from = r.max + 1;
+    return { range, ...r };
+  });
+}
+
+// --- Kości nietypowe ---
+const special = [];
+
+special.push(section('pytania', 'oracle-question', 'Pytania', `8 rodzajów × ${oracleQuestions[0].questions.length} pytań`,
+  `<p>Kości pytań nie dają odpowiedzi, tylko podpowiadają, <em>o co zapytać</em> wyrocznię. ❓ Pytanie losuje rodzaj elementu (k8)
+   i pytanie (k${oracleQuestions[0].questions.length}); kości ze znakiem „?” (np. ?👤 Osoba) losują pytanie tylko o wybrany rodzaj.
+   Odpowiedź losujesz potem kością odpowiedzi.</p>` +
+  oracleQuestions.map((cat, i) => {
+    const key = `oracle-q-${i + 1}`;
+    return `<details><summary>${badge(key)} ${i + 1}. ${esc(cat.category)}</summary><ol class="qs">${cat.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol></details>`;
+  }).join('')));
+
+special.push(section('odchylenie', 'oracle-deviation', 'Odchylenie', 'k20, skala standardowa',
+  `<p>Najpierw ustal <strong>standard</strong>: najbardziej oczekiwany wariant tego, co chcesz ustalić (ilość, jakość, reakcja, pogoda…).
+   Rzut mówi, o ile wynik odbiega od standardu. Wynik zerowy nie znaczy „nic się nie dzieje”, tylko „dzieje się to, czego można się spodziewać”.
+   Działa też jako wyrocznia tak/nie.</p>` +
+  `<table><thead><tr><th>k20</th><th>Odchylenie</th><th>Znaczenie</th></tr></thead><tbody>` +
+  rangeRows(oracleDeviation).map(r => `<tr><td class="num">${r.range}</td><td class="main">${esc(r.main)}</td><td>${esc(r.alt)}</td></tr>`).join('') +
+  `</tbody></table>`));
+
+special.push(section('test-sceny', 'oracle-scene', 'Test sceny', 'k20 na początku sceny',
+  `<p>Rzuć na początku sceny, żeby sprawdzić, czy idzie zgodnie z planem. Scena zmieniona: rzuć kość odpowiedzi i zapytaj, co jest inaczej.
+   Scena przerwana: dzieje się coś innego – wylosuj pytanie o zdarzenie i odpowiedź.</p>` +
+  `<table><thead><tr><th>k20</th><th>Wynik</th><th>Co robić</th></tr></thead><tbody>` +
+  rangeRows(oracleScene).map(r => `<tr><td class="num">${r.range}</td><td class="main">${esc(r.main)}</td><td>${esc(r.alt)}</td></tr>`).join('') +
+  `</tbody></table>`));
+
+special.push(section('i-ching', 'oracle-iching', 'I Ching', 'k8 × k8 z przemianą k88',
+  `<p>Rzuć k8 na X i k8 na Y – to heksagram [X,Y] z tabeli niżej (liczba przy nazwie to numer w tradycyjnej numeracji I Ching).
+   Potem osobno dla X i dla Y rzuć k88 (k8 na dziesiątki, k8 na jedności) i sprawdź w tabeli przemiany, czy wartość się zmienia.
+   Wynik czytasz jako „pierwszy heksagram zamienia się w drugi”. Bez przemiany zostaje około 18% rzutów.</p>` +
+  `<table><thead><tr><th>k88</th>${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<th>${n}</th>`).join('')}</tr></thead><tbody>` +
+  (() => { let from = 11; return ichingTransform.map(r => { const range = from === r.max ? `${r.max}` : `${from}–${r.max}`; from = r.max + 1;
+    return `<tr><td class="num">${range}</td>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<td>${r.map ? r.map[i] : 'bz.'}</td>`).join('')}</tr>`; }).join(''); })() +
+  `</tbody></table><p class="meta">Kolumna to obecna wartość X albo Y, „bz.” – bez zmian.</p>` +
+  `<details><summary>Tabela heksagramów [X,Y]</summary><table class="grid8"><thead><tr><th>X\\Y</th>${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<th>${n}</th>`).join('')}</tr></thead><tbody>` +
+  ichingGrid.map((row, x) => `<tr><td class="num">${x + 1}</td>${row.map(h => `<td><small>${h.n}</small><br>${h.words.map(esc).join('<br>')}</td>`).join('')}</tr>`).join('') +
+  `</tbody></table></details>`));
+
+special.push(section('haslo', 'oracle-keyword', 'Hasło', `${oracleKeywords.length} haseł I Ching × Lenormand`,
+  `<p>Obraz-symbol z gotowym znaczeniem (rdzeniem). Działa podobnie jak para kości Miejsce/Przedmiot + Abstrakt, ale połączenie obrazu i znaczenia jest stałe.</p>` +
+  `<details><summary>Pokaż wszystkie hasła</summary>${wordTable(oracleKeywords.map(k => ({ main: k.main, alternative: k.core })), 'Hasło', 'Rdzeń znaczenia')}</details>`));
+
+special.push(section('mix', 'anyword', 'Dowolne (Mix)', `${mixTypes.length} tabel`,
+  `<p>Najpierw losuje tabelę – każda ma równą szansę, niezależnie od liczby haseł – a potem słowo z tej tabeli.
+   Wynik pokazuje, z której tabeli pochodzi. Losuje z: ${mixTypes.map(k => `${badge(k)} ${esc(diceRegistry[k].wordTypeLabel)}`).join(', ')}.
+   Konsekwencje i stare rzeczowniki są poza Mixem.</p>`));
+
+special.push(section('konsekwencje', 'consequence', 'Konsekwencja', '8 aspektów',
+  `<p>Osobna kość do testów: mówi, <em>czego dotyczy</em> skutek porażki albo sukcesu. Nie należy do kości odpowiedzi i nie trafia do Mixu.</p>` +
+  wordTable(consequences, 'Aspekt', 'Co obejmuje')));
+
+document.getElementById('special').innerHTML = special.join('');
+
+// --- Tabele odpowiedzi ---
+const answerTables = [
+  ['miejsce', 'place', 'Miejsce', places, 'tylko miejsca w skali sceny'],
+  ['przedmiot', 'item', 'Przedmiot', items, ''],
+  ['postac', 'person', 'Postać', people, 'role i istoty'],
+  ['czasownik', 'verb', 'Czasownik', verbs, ''],
+  ['abstrakt', 'abstract', 'Abstrakt', abstracts, 'alternatywa to przewrotka'],
+  ['spolecznosc', 'community', 'Społeczność', communities, ''],
+  ['frakcja', 'faction', 'Frakcja', factions, ''],
+  ['zjawisko', 'phenomenon', 'Zjawisko', phenomena, 'w skali sceny, bez pogody'],
+  ['rzeczownik', 'noun', 'Rzeczownik (stara kość)', nouns, 'tylko w kreatorze, zastąpiona przez Miejsce i Przedmiot']
+];
+
+document.getElementById('tables').innerHTML = answerTables.map(([id, key, title, data, note]) => {
+  const s = diceScheme(data.length);
+  const meta = `${data.length} haseł, ${s.label}${note ? ' – ' + note : ''}`;
+  return section(id, key, title, meta, `<details><summary>Pokaż tabelę</summary>${wordTable(data, title.replace(' (stara kość)', ''))}</details>`);
+}).join('');
+
+// --- Spis treści ---
+document.getElementById('toc').innerHTML = [...document.querySelectorAll('h3[id]')]
+  .map(h => `<a href="#${h.id}">${h.querySelector('.badge')?.outerHTML || ''} ${esc(h.querySelector('span:last-child').firstChild.textContent.trim())}</a>`)
+  .join('');
