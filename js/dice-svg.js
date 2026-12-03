@@ -74,8 +74,15 @@ function escapeHtml(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
 }
 
-function generateWordIconSvg(text, baseColor, textColor, caption, prefix) {
+function generateWordIconSvg(text, baseColor, textColor, caption, prefix, parts) {
   const box = `<rect x="10" y="15" width="80" height="80" rx="14" fill="${baseColor}" style="filter: drop-shadow(0 3px 1.5px rgba(0,0,0,0.4));"/>`;
+  // Kość zbiorcza: emoji tabel źródłowych połączone plusem, np. 💭+🏃.
+  if (parts && parts.length) {
+    const size = parts.length > 2 ? 14 : 22;
+    const plus = `<tspan fill="${textColor}" font-weight="900" font-family="'Segoe UI', sans-serif">+</tspan>`;
+    const capSize = caption && caption.length > 9 ? 10.5 : 13;
+    return `<svg viewBox="0 0 100 115" xmlns="http://www.w3.org/2000/svg">${box}<text x="50" y="46" font-size="${size}" text-anchor="middle" dominant-baseline="central">${parts.join(plus)}</text><text x="50" y="80" fill="${textColor}" font-size="${capSize}" font-weight="800" font-family="'Segoe UI', sans-serif" text-anchor="middle" dominant-baseline="central">${escapeHtml(caption || '')}</text></svg>`;
+  }
   if (caption) {
     const capSize = caption.length > 9 ? 10.5 : 13;
     return `<svg viewBox="0 0 100 115" xmlns="http://www.w3.org/2000/svg">${box}<text x="50" y="46" font-size="${prefix ? 30 : 34}" text-anchor="middle" dominant-baseline="central">${prefix ? `<tspan fill="${textColor}" font-weight="900" font-family="'Segoe UI', sans-serif">${escapeHtml(prefix)}</tspan>` : ''}${text}</text><text x="50" y="80" fill="${textColor}" font-size="${capSize}" font-weight="800" font-family="'Segoe UI', sans-serif" text-anchor="middle" dominant-baseline="central">${escapeHtml(caption)}</text></svg>`;

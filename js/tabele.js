@@ -16,7 +16,8 @@ function esc(value) {
 function badge(key) {
   const c = diceRegistry[key];
   if (!c) return '';
-  return `<span class="badge" style="background:${c.color}">${esc(c.iconPrefix || '')}${c.iconText || ''}</span>`;
+  const icon = c.iconParts ? c.iconParts.join('+') : `${esc(c.iconPrefix || '')}${c.iconText || ''}`;
+  return `<span class="badge" style="background:${c.color}">${icon}</span>`;
 }
 
 // Numeracja wierszy zależna od wielkości tabeli, tak żeby dało się rzucać kośćmi papierowymi.

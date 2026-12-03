@@ -65,7 +65,8 @@ zjawisko – każda z równą szansą), a potem słowo; konsekwencje są poza Mi
 ## Kości zbiorcze
 
 Losują jedno hasło z sumy haseł kilku tabel (każde hasło ma tę samą szansę, więc większe tabele wypadają częściej);
-wynik pokazuje tabelę źródłową. Definicje w stałej `unionDice` w `js/dice-registry.js`:
+wynik pokazuje tabelę źródłową. Ikona to emoji tabel źródłowych połączone plusem (np. 💭+🏃) z podpisem,
+a podpowiedź po najechaniu kursorem pokazuje skład. Definicje w stałej `unionDice` w `js/dice-registry.js`:
 
 | Kość | Zbiór | Haseł |
 | --- | --- | --- |

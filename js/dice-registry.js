@@ -118,10 +118,13 @@ const diceRegistry = {
   }}
 };
 
+// Ikona kości zbiorczej to emoji tabel źródłowych połączone plusem, a podpowiedź pokazuje skład.
 Object.entries(unionDice).forEach(([key, d]) => {
+  const parts = d.sources.map(k => diceRegistry[k].iconText);
+  const names = d.sources.map(k => diceRegistry[k].wordTypeLabel).join(' + ');
   diceRegistry[key] = {
-    label: '', color: '#3f4a63', type: 'word', iconText: d.emoji, iconCaption: d.caption,
-    wordTypeLabel: d.label, roll: () => rollUnion(d.sources)
+    label: '', color: '#3f4a63', type: 'word', iconText: d.emoji, iconParts: parts, iconCaption: d.caption,
+    wordTypeLabel: `${d.label} (${names})`, roll: () => rollUnion(d.sources)
   };
 });
 
