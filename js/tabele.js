@@ -109,10 +109,10 @@ special.push(section('haslo', 'oracle-keyword', 'Hasło', `${hasel(oracleKeyword
   `<p>Obraz-symbol z gotowym znaczeniem (rdzeniem). Działa podobnie jak para kości Dowolne + Abstrakt, ale połączenie obrazu i znaczenia jest stałe. Nie ma jej w domyślnej puli – dodasz ją z kreatora.</p>` +
   `<details><summary>Pokaż wszystkie hasła</summary>${wordTable(oracleKeywords.map(k => ({ main: k.main, alternative: k.core })), 'Hasło', 'Rdzeń znaczenia')}</details>`));
 
-special.push(section('mix', 'anyword', 'Dowolne (Mix)', `${mixTypes.length} tabel`,
+special.push(section('dowolne', 'anyword', 'Dowolne', `${mixTypes.length} tabel`,
   `<p>Najpierw losuje tabelę – każda ma równą szansę, niezależnie od liczby haseł – a potem słowo z tej tabeli.
    Wynik pokazuje, z której tabeli pochodzi. Losuje z: ${mixTypes.map(k => `${badge(k)} ${esc(diceRegistry[k].wordTypeLabel)}`).join(', ')}.
-   Konsekwencje są poza Mixem.</p>`));
+   Konsekwencji nie losuje.</p>`));
 
 const tableNames = { place: 'Miejsce', item: 'Przedmiot', person: 'Postać', verb: 'Czasownik', abstract: 'Abstrakt',
   community: 'Społeczność', faction: 'Frakcja', phenomenon: 'Zjawisko' };
@@ -128,17 +128,16 @@ special.push(Object.entries(unionDice).map(([key, d]) => {
 }).join(''));
 
 special.push(section('konsekwencje', 'consequence', 'Konsekwencja', '8 aspektów',
-  `<p>Osobna kość do testów: mówi, <em>czego dotyczy</em> skutek porażki albo sukcesu. Nie należy do kości odpowiedzi i nie trafia do Mixu.</p>` +
+  `<p>Kość do testów, nie do wyroczni: mówi, <em>czego dotyczy</em> skutek porażki albo sukcesu.</p>` +
   wordTable(consequences, 'Aspekt', 'Co obejmuje')));
 
 document.getElementById('special').innerHTML = special.join('');
 
 // --- Kości z cyframi i symbolami ---
 const numeric = [];
-numeric.push(section('liczbowe', '20', 'Kości liczbowe', 'k3–k1000 i kość od–do',
-  `<p>Zwykłe kości: wynik to liczba od 1 do liczby ścian. W domyślnej puli są ${['3', '4', '5', '6', '8', '10', '12', '20', '100'].map(badge).join(' ')}
-   i ${badge('6dots')} (k6 z oczkami). W kreatorze są też k7, k16 i k1000 oraz kości „od–do”, np. 0–9 i 00–99
-   (k100 liczona od 00) – własny zakres ustawisz polem „kość od–do” w edytorze puli.</p>`));
+numeric.push(section('liczbowe', '6dots', 'Kości liczbowe', 'co nie jest oczywiste',
+  `<p>${badge('6dots')} to k6 z oczkami zamiast cyfry. Tylko w kreatorze są k7, k16, k1000 i kości „od–do”:
+   gotowe 0–9 i 00–99 (k100 liczona od 00) albo własny zakres z pola „kość od–do” w edytorze puli.</p>`));
 numeric.push(section('fudge', 'fudge', 'F± (kość Fudge / FATE)', 'minus, puste, plus – po 1/3',
   `<p>Każdy wynik ma tę samą szansę: <strong>−</strong> (−1), <strong>puste</strong> (0) albo <strong>+</strong> (+1).
    Zwykle rzuca się czterema naraz i sumuje: wynik od −4 do +4, najczęściej 0. W kreatorze jest też
@@ -173,7 +172,7 @@ const combos = [
   [['place', 'person', 'item'], 'Zalążek przygody', 'Gdzie, kto, co.', 'latarnia, wdowa, klucz']
 ];
 document.getElementById('combos').innerHTML = `<table><thead><tr><th>Kości</th><th>Odpowiada na</th><th>Przykład</th></tr></thead><tbody>` +
-  combos.map(([keys, q, note, ex]) => `<tr><td style="white-space:nowrap">${keys.map(badge).join(' ')}</td><td><strong>${esc(q)}</strong><br><span class="meta">${esc(note)}</span></td><td>${esc(ex)}</td></tr>`).join('') +
+  combos.map(([keys, q, note, ex]) => `<tr><td>${keys.map(k => `<span style="white-space:nowrap">${badge(k)} ${esc(diceRegistry[k].wordTypeLabel)}</span>`).join('<br>')}</td><td><strong>${esc(q)}</strong><br><span class="meta">${esc(note)}</span></td><td>${esc(ex)}</td></tr>`).join('') +
   `</tbody></table>`;
 
 // --- Tabele odpowiedzi ---
