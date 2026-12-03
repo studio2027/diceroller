@@ -48,7 +48,7 @@ function setColor(el, color) {
       el.style.backgroundColor = color;
       el.innerHTML = generateWordResultHtml(typeLabel, main, alt, textColor);
     } else {
-      el.innerHTML = generateWordIconSvg(config.iconText, color, textColor, config.iconCaption);
+      el.innerHTML = generateWordIconSvg(config.iconText, color, textColor, config.iconCaption, config.iconPrefix);
     }
   } else {
     el.style.backgroundColor = color;

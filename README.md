@@ -45,7 +45,7 @@ Kości słowne z danymi w `js/oracle.js`:
 
 Typowe użycie: Pytanie → Hasło (o co chodzi) → Odchylenie (w którą stronę i jak mocno).
 
-Kości słowne mają emoji z podpisem (`iconText` + `iconCaption` w rejestrze), a pełna nazwa pokazuje się po najechaniu kursorem.
+Kości słowne mają emoji z podpisem (`iconText` + `iconCaption` w rejestrze); kości pytań mają przed emoji znak „?” (`iconPrefix`), a pełna nazwa pokazuje się po najechaniu kursorem.
 
 ## Wersjonowanie plików
 

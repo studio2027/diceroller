@@ -95,7 +95,7 @@ const oracleQuestionDice = [
 ];
 oracleQuestionDice.forEach((d, i) => {
   diceRegistry[`oracle-q-${i + 1}`] = {
-    label: '', color: '#2f6f8f', type: 'word', iconText: d.emoji, iconCaption: d.short,
+    label: '', color: '#2f6f8f', type: 'word', iconText: d.emoji, iconPrefix: '?', iconCaption: d.short,
     wordTypeLabel: `Pytanie: ${d.short}`, roll: () => rollOracleQuestion(i + 1)
   };
 });
