@@ -10,7 +10,7 @@ Brak bundlera, Node'a i zależności.
 index.html            szkielet HTML
 css/style.css         wszystkie style
 js/
-  words.js            tabele słów (rzeczowniki, czasowniki, abstrakty, konsekwencje, społeczności, frakcje, zjawiska)
+  words.js            tabele słów (miejsca, przedmioty, postaci, rzeczowniki, czasowniki, abstrakty, konsekwencje, społeczności, frakcje, zjawiska)
   oracle.js           zestaw „Wyrocznia”: pytania, hasła, odchylenie, test sceny, I Ching
   dice-svg.js         generatory ikon SVG kości + render wyników słownych
   dice-registry.js    rejestr kości (diceRegistry), szablony kreatora, domyślna pula
@@ -30,6 +30,17 @@ js/
   Dla kości SVG dopisz generator w `js/dice-svg.js`.
 - Chcesz dodać nowe słowa? Edytuj `js/words.js`.
 
+## Miejsca, przedmioty i postaci
+
+Trzy kości odpowiedzi po 100 haseł (k100), dane w `js/words.js`, ułożone w grupach po 10:
+
+- 📍 Miejsce – tylko miejsca w skali sceny, do których można wejść (most, piwnica, karczma, krypta, wrak…)
+- 🗝️ Przedmiot – narzędzia, broń, pojemniki, dokumenty, wartości, ubiór, ślady, substancje, mechanizmy…
+- 👤 Postać – role, a nie zawody z jednej epoki (strażnik, przemytnik, uczony, kapłan…) oraz istoty
+
+Hasła zależne od settingu mają warianty realny / fantasy / SF, np. „stacja – dworzec / stacja dyliżansów / terminal promów”.
+Te kości zastępują 📦 Rzeczownik: stara kość jest nadal w kreatorze, ale nie ma jej w domyślnej puli ani w Mixie.
+
 ## Społeczności i frakcje
 
 Dwie kości odpowiedzi, po 36 haseł (kolejność k6×k6), dane w `js/words.js`:
@@ -45,8 +56,8 @@ Mają te same emoji co kości pytań ?🏘️ i ?👥, tylko bez znaku „?”.
 Hasła zależne od settingu mają zamiast jednej alternatywy trzy warianty: `real` / `fantasy` / `sf`
 (np. „zjawa – przywidzenie / duch / hologram”); wynik pokazuje wszystkie trzy.
 
-🔀 Dowolne (Mix) losuje najpierw tabelę (rzeczownik, czasownik, abstrakt, społeczność, frakcja, zjawisko –
-każda z równą szansą), a potem słowo; konsekwencje są poza Mixem.
+🔀 Dowolne (Mix) losuje najpierw tabelę (miejsce, przedmiot, postać, czasownik, abstrakt, społeczność, frakcja,
+zjawisko – każda z równą szansą), a potem słowo; konsekwencje i stare rzeczowniki są poza Mixem.
 
 ## Zestaw „Wyrocznia”
 
