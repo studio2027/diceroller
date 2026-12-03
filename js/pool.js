@@ -48,7 +48,7 @@ function setColor(el, color) {
       el.style.backgroundColor = color;
       el.innerHTML = generateWordResultHtml(typeLabel, main, alt, textColor);
     } else {
-      el.innerHTML = generateWordIconSvg(config.iconText, color, textColor);
+      el.innerHTML = generateWordIconSvg(config.iconText, color, textColor, config.iconCaption);
     }
   } else {
     el.style.backgroundColor = color;
@@ -76,6 +76,7 @@ function createDiceButtonDOM(item) {
   }
 
   setColor(btn, item.color || config?.color || '#3d3d5c');
+  if (config?.wordTypeLabel) btn.dataset.name = config.wordTypeLabel;
   return btn;
 }
 
@@ -135,13 +136,14 @@ function renderPools() {
       if (activePaintColor) { item.color = activePaintColor; setColor(mainBtn, activePaintColor); renderPools(); return; }
       rollToActive(item, mainBtn);
     });
+    if (mainBtn.dataset.name) mainBtn.title = mainBtn.dataset.name;
     diceGrid.appendChild(mainBtn);
 
     const poolBtn = createDiceButtonDOM(item);
     poolBtn.dataset.itemId = item.id;
     poolBtn.draggable = true;
     poolBtn.classList.add('drag-reorder');
-    poolBtn.title = 'Kliknij, aby usunąć z podręcznej puli • przeciągnij, aby zmienić kolejność';
+    poolBtn.title = (poolBtn.dataset.name ? poolBtn.dataset.name + ' • ' : '') + 'Kliknij, aby usunąć z podręcznej puli • przeciągnij, aby zmienić kolejność';
     poolBtn.addEventListener('click', function(e) {
       e.stopPropagation();
       if (activePaintColor) { item.color = activePaintColor; renderPools(); return; }
@@ -165,7 +167,7 @@ function renderCreator() {
     if (!config) return;
     const fullTemplate = { ...config, ...tpl };
     const btn = createDiceButtonDOM(fullTemplate);
-    btn.title = 'Kliknij, aby dodać do podręcznej puli';
+    btn.title = (btn.dataset.name ? btn.dataset.name + ' • ' : '') + 'Kliknij, aby dodać do podręcznej puli';
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
       addDiceToPool(fullTemplate);

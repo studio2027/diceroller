@@ -74,9 +74,14 @@ function escapeHtml(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
 }
 
-function generateWordIconSvg(text, baseColor, textColor) {
+function generateWordIconSvg(text, baseColor, textColor, caption) {
+  const box = `<rect x="10" y="15" width="80" height="80" rx="14" fill="${baseColor}" style="filter: drop-shadow(0 3px 1.5px rgba(0,0,0,0.4));"/>`;
+  if (caption) {
+    const capSize = caption.length > 9 ? 10.5 : 13;
+    return `<svg viewBox="0 0 100 115" xmlns="http://www.w3.org/2000/svg">${box}<text x="50" y="46" font-size="34" text-anchor="middle" dominant-baseline="central">${text}</text><text x="50" y="80" fill="${textColor}" font-size="${capSize}" font-weight="800" font-family="'Segoe UI', sans-serif" text-anchor="middle" dominant-baseline="central">${escapeHtml(caption)}</text></svg>`;
+  }
   const fontSize = text.length > 2 ? 20 : 26;
-  return `<svg viewBox="0 0 100 115" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="15" width="80" height="80" rx="14" fill="${baseColor}" style="filter: drop-shadow(0 3px 1.5px rgba(0,0,0,0.4));"/><text x="50" y="58" fill="${textColor}" font-size="${fontSize}" font-weight="900" font-family="'Segoe UI', sans-serif" text-anchor="middle" dominant-baseline="central">${text}</text></svg>`;
+  return `<svg viewBox="0 0 100 115" xmlns="http://www.w3.org/2000/svg">${box}<text x="50" y="58" fill="${textColor}" font-size="${fontSize}" font-weight="900" font-family="'Segoe UI', sans-serif" text-anchor="middle" dominant-baseline="central">${text}</text></svg>`;
 }
 
 function generateWordResultHtml(typeLabel, main, alt, textColor) {

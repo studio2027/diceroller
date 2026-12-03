@@ -43,10 +43,13 @@ const ichingTransform = [
 
 function oracleRandInt(max) { return Math.floor(Math.random() * max) + 1; }
 
-function rollOracleQuestion() {
-  const c = oracleRandInt(8), q = oracleRandInt(6);
+// Bez argumentu losuje rodzaj elementu (k8); z argumentem (1–8) pyta tylko o ten rodzaj.
+function rollOracleQuestion(category) {
+  const c = category || oracleRandInt(8), q = oracleRandInt(6);
   const cat = oracleQuestions[c - 1];
-  return { main: cat.questions[q - 1], alternative: `${cat.category} · k8: ${c}, k6: ${q}`, type: 'oracle-question' };
+  const type = category ? `oracle-q-${category}` : 'oracle-question';
+  const alt = category ? `k6: ${q}` : `${cat.category} · k8: ${c}, k6: ${q}`;
+  return { main: cat.questions[q - 1], alternative: alt, type };
 }
 
 function rollOracleKeyword() {

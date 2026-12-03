@@ -65,22 +65,41 @@ const diceRegistry = {
   '100': { label: 'k100', color: '#3366cc', type: 'standard', roll: () => rollInt(100), styleBtn: 'border-radius: 50% 50% 50% 50% / 60% 40% 60% 40%; padding: 17px 22px;', styleChip: 'border-radius: 50% 50% 50% 50% / 60% 40% 60% 40%; padding: 8px 14px;' },
   '1000': { label: 'k1000', color: '#8b6b4a', type: 'standard', roll: () => rollInt(1000), styleBtn: 'border-radius: 50% 50% 50% 50% / 40% 60% 40% 60%; padding: 17px 22px;', styleChip: 'border-radius: 50% 50% 50% 50% / 40% 60% 40% 60%; padding: 8px 14px;' },
   'range': { label: '0-9', color: '#dd7733', type: 'range', styleBtn: 'border-radius: 16px; padding: 15px 20px;', styleChip: 'border-radius: 12px; padding: 6px 10px;', roll: (item) => { const min = item.min ?? 0; const max = item.max ?? 9; const val = Math.floor(Math.random() * (max - min + 1)) + min; return (item.pad && item.pad > 1) ? String(val).padStart(item.pad, '0') : String(val); } },
-  'noun': { label: '', color: '#3d8b6b', type: 'word', iconText: 'RZ', wordTypeLabel: 'Rzeczownik', roll: () => rollWord(nouns, 'noun') },
-  'verb': { label: '', color: '#c2632f', type: 'word', iconText: 'CZ', wordTypeLabel: 'Czasownik', roll: () => rollWord(verbs, 'verb') },
-  'abstract': { label: '', color: '#7a4fae', type: 'word', iconText: 'AB', wordTypeLabel: 'Abstrakt', roll: () => rollWord(abstracts, 'abstract') },
-  'consequence': { label: '', color: '#b91c1c', type: 'word', iconText: 'KN', wordTypeLabel: 'Konsekwencja', roll: () => rollWord(consequences, 'consequence') },
+  'noun': { label: '', color: '#3d8b6b', type: 'word', iconText: '📦', iconCaption: 'Rzeczownik', wordTypeLabel: 'Rzeczownik', roll: () => rollWord(nouns, 'noun') },
+  'verb': { label: '', color: '#c2632f', type: 'word', iconText: '🏃', iconCaption: 'Czasownik', wordTypeLabel: 'Czasownik', roll: () => rollWord(verbs, 'verb') },
+  'abstract': { label: '', color: '#7a4fae', type: 'word', iconText: '💭', iconCaption: 'Abstrakt', wordTypeLabel: 'Abstrakt', roll: () => rollWord(abstracts, 'abstract') },
+  'consequence': { label: '', color: '#b91c1c', type: 'word', iconText: '⚠️', iconCaption: 'Konsekwencja', wordTypeLabel: 'Konsekwencja', roll: () => rollWord(consequences, 'consequence') },
   // Zestaw „Wyrocznia” (dane i losowania w js/oracle.js)
-  'oracle-question':  { label: '', color: '#2f6f8f', type: 'word', iconText: 'PY', wordTypeLabel: 'Pytanie', roll: () => rollOracleQuestion() },
-  'oracle-keyword':   { label: '', color: '#8a5a1e', type: 'word', iconText: 'HS', wordTypeLabel: 'Hasło', roll: () => rollOracleKeyword() },
-  'oracle-deviation': { label: '', color: '#4b5563', type: 'word', iconText: 'OD', wordTypeLabel: 'Odchylenie', roll: () => rollOracleDeviation() },
-  'oracle-scene':     { label: '', color: '#6d28d9', type: 'word', iconText: 'SC', wordTypeLabel: 'Test sceny', roll: () => rollOracleScene() },
-  'oracle-iching':    { label: '', color: '#9f1239', type: 'word', iconText: 'IC', wordTypeLabel: 'I Ching', roll: () => rollIching() },
-  'anyword': { label: '', color: '#4a4a70', type: 'word', iconText: 'MIX', wordTypeLabel: '', roll: () => {
+  'oracle-question':  { label: '', color: '#2f6f8f', type: 'word', iconText: '❓', iconCaption: 'Pytanie', wordTypeLabel: 'Pytanie', roll: () => rollOracleQuestion() },
+  'oracle-keyword':   { label: '', color: '#8a5a1e', type: 'word', iconText: '🔮', iconCaption: 'Hasło', wordTypeLabel: 'Hasło', roll: () => rollOracleKeyword() },
+  'oracle-deviation': { label: '', color: '#4b5563', type: 'word', iconText: '⚖️', iconCaption: 'Odchylenie', wordTypeLabel: 'Odchylenie', roll: () => rollOracleDeviation() },
+  'oracle-scene':     { label: '', color: '#6d28d9', type: 'word', iconText: '🎬', iconCaption: 'Scena', wordTypeLabel: 'Test sceny', roll: () => rollOracleScene() },
+  'oracle-iching':    { label: '', color: '#9f1239', type: 'word', iconText: '☯️', iconCaption: 'I Ching', wordTypeLabel: 'I Ching', roll: () => rollIching() },
+  'anyword': { label: '', color: '#4a4a70', type: 'word', iconText: '🔀', iconCaption: 'Dowolne', wordTypeLabel: '', roll: () => {
   const types = ['noun', 'verb', 'abstract',];
   const type = types[Math.floor(Math.random() * types.length)];
   return diceRegistry[type].roll();
   }}
 };
+
+// Pytania zawężone do jednego rodzaju elementu (Miejsce, Osoba…), w kolejności oracleQuestions.
+const oracleQuestionDice = [
+  { emoji: '📍', short: 'Miejsce' },
+  { emoji: '👤', short: 'Osoba' },
+  { emoji: '👥', short: 'Frakcja' },
+  { emoji: '🗝️', short: 'Przedmiot' },
+  { emoji: '💥', short: 'Zdarzenie' },
+  { emoji: '⚔️', short: 'Zagrożenie' },
+  { emoji: '🔍', short: 'Tajemnica' },
+  { emoji: '🏘️', short: 'Społeczność' }
+];
+oracleQuestionDice.forEach((d, i) => {
+  diceRegistry[`oracle-q-${i + 1}`] = {
+    label: '', color: '#2f6f8f', type: 'word', iconText: d.emoji, iconCaption: d.short,
+    wordTypeLabel: `Pytanie: ${d.short}`, roll: () => rollOracleQuestion(i + 1)
+  };
+});
+const oracleQuestionSlots = oracleQuestionDice.map((_, i) => ({ sides: `oracle-q-${i + 1}` }));
 
 const initialCreatorTemplates = [
   { sides: '3' }, { sides: '4' }, { sides: '5' }, { sides: '6' }, { sides: '6dots' },
@@ -95,14 +114,14 @@ const initialCreatorTemplates = [
   { sides: 'range', min: 0, max: 9, label: '0-9' },
   { sides: 'range', min: 0, max: 99, label: '00-99', pad: 2, color: '#3366cc' },
   { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'consequence' }, { sides: 'anyword' },
-  { sides: 'oracle-question' }, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' }
+  { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' }
 ];
 
 const initialActivePool = [
   { sides: '3' }, { sides: '4' }, { sides: '5' }, { sides: '6' }, { sides: '6dots' },
   { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '20' }, { sides: '100' },
   { sides: 'noun' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'consequence' }, { sides: 'anyword' },
-  { sides: 'oracle-question' }, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' },
+  { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching' },
   { sides: 'fudge' }, { sides: 'fu' }, { sides: 'ed_bonus' }, { sides: 'ed_penalty' },
   { sides: 'ed_bonus_half' }, { sides: 'ed_penalty_half' }, { sides: 'ed_bonus_2_3' }, { sides: 'ed_penalty_2_3' }
 ];
