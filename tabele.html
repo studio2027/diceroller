@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>📖 Tabele i opisy kości – Generator rzutów kośćmi</title>
-  <link rel="stylesheet" href="css/tabele.css?v=2026120314" />
+  <title>📖 Instrukcja i tabele – Generator rzutów kośćmi</title>
+  <link rel="stylesheet" href="css/tabele.css?v=2026120315" />
 </head>
 <body>
 <main class="doc">
   <a class="back-link" href="index.html">← wróć do kości</a>
   <a class="back-link" href="https://github.com/studio2027/diceroller" target="_blank" rel="noopener">💻 kod na GitHubie</a>
-  <h1>📖 Tabele i opisy kości</h1>
-  <p class="lead">Treść wszystkich kości słownych i opis tych, które działają inaczej niż zwykła kość.
+  <h1>📖 Instrukcja i tabele</h1>
+  <p class="lead">Instrukcja aplikacji: obsługa, opis wszystkich kości, które nie są zwykłymi kośćmi z cyframi, i treść kości słownych.
     Strona czyta te same pliki danych co aplikacja, więc zawsze pokazuje aktualne tabele.</p>
 
   <nav class="toc" id="toc"></nav>
@@ -28,9 +28,32 @@
       mają różną formę w zależności od settingu – wybierz tę, która pasuje do Twojej gry.</p>
   </section>
 
+  <section id="obsluga">
+    <h2>Obsługa aplikacji</h2>
+    <ul>
+      <li><strong>Kliknij kość</strong> – wynik trafia na aktywną tackę (podświetloną). Kliknij tackę, żeby stała się aktywna.</li>
+      <li><strong>Kliknij wynik</strong> – usuwa go z tacki; przeciąganie wyników zmienia ich kolejność. <strong>🔄 przerzuć</strong> – rzuca jeszcze raz wszystkimi kośćmi z tacki.</li>
+      <li><strong>Kliknij nazwę tacki</strong>, żeby ją zmienić. <strong>➕ dodaj tackę</strong> – nowa tacka, np. osobna na każdą postać albo każdy rodzaj testu.</li>
+      <li><strong>🎨 maluj</strong> – wybierz kolor i klikaj kości albo wyniki, żeby je pokolorować.</li>
+      <li><strong>⚙️ edytor puli kości</strong> – w kreatorze kliknięcie dodaje kość do Twojej puli, w puli kliknięcie ją usuwa,
+        a przeciąganie zmienia kolejność. Pole „kość od–do” dodaje do puli kość o dowolnym zakresie, np. 0–9 albo 2–12.</li>
+    </ul>
+  </section>
+
+  <section id="symbole">
+    <h2>Kości z cyframi i symbolami</h2>
+    <div id="numeric"></div>
+  </section>
+
   <section id="nietypowe">
-    <h2>Kości nietypowe</h2>
+    <h2>Kości wyroczni</h2>
     <div id="special"></div>
+  </section>
+
+  <section id="zestawy">
+    <h2>Zestawy kości na tackach</h2>
+    <p>Kilka kości rzuconych razem na jedną tackę odpowiada na jedno typowe pytanie – każda kość dokłada inną część odpowiedzi.</p>
+    <div id="combos"></div>
   </section>
 
   <section id="tabele">
@@ -39,10 +62,10 @@
   </section>
 </main>
 
-<script src="js/words.js?v=2026120314"></script>
-<script src="js/oracle.js?v=2026120314"></script>
-<script src="js/dice-svg.js?v=2026120314"></script>
-<script src="js/dice-registry.js?v=2026120314"></script>
-<script src="js/tabele.js?v=2026120314"></script>
+<script src="js/words.js?v=2026120315"></script>
+<script src="js/oracle.js?v=2026120315"></script>
+<script src="js/dice-svg.js?v=2026120315"></script>
+<script src="js/dice-registry.js?v=2026120315"></script>
+<script src="js/tabele.js?v=2026120315"></script>
 </body>
 </html>

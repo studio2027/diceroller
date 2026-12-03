@@ -92,10 +92,10 @@ Typowe użycie: Pytanie → Hasło (o co chodzi) → Odchylenie (w którą stron
 
 Kości słowne mają emoji z podpisem (`iconText` + `iconCaption` w rejestrze); kości pytań mają przed emoji znak „?” (`iconPrefix`), a pełna nazwa pokazuje się po najechaniu kursorem.
 
-## Strona „Tabele i opisy kości”
+## Strona „Instrukcja i tabele”
 
-`tabele.html` (link „📖 tabele i opisy kości” na stronie głównej) pokazuje treść wszystkich kości słownych
-i opis kości nietypowych (pytania, odchylenie, test sceny, I Ching z przemianą, hasło, Mix, konsekwencje).
+`tabele.html` (link „📖 instrukcja i tabele” na stronie głównej) to instrukcja: obsługa aplikacji, opis kości z symbolami
+(F±, FU, kości premii i kary), kości wyroczni, zestawy kości na tackach i treść wszystkich kości słownych.
 Strona buduje się w `js/tabele.js` z tych samych plików danych co aplikacja, więc nie trzeba jej osobno aktualizować.
 Lista tabel w Mixie jest w stałej `mixTypes` w `js/dice-registry.js`.
 

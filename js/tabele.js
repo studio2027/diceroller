@@ -16,6 +16,11 @@ function esc(value) {
 function badge(key) {
   const c = diceRegistry[key];
   if (!c) return '';
+  if (c.type !== 'word') {
+    const text = key === '6dots' ? '⚅' : (c.label || c.defaultSvgText || key);
+    const dark = ['#ffffff', '#aaaaaa'].includes(c.color);
+    return `<span class="badge" style="background:${c.color};color:${dark ? '#1a1a2a' : '#fff'}">${esc(text)}</span>`;
+  }
   const icon = c.iconParts ? c.iconParts.join('+') : `${esc(c.iconPrefix || '')}${c.iconText || ''}`;
   return `<span class="badge" style="background:${c.color}">${icon}</span>`;
 }
@@ -127,6 +132,49 @@ special.push(section('konsekwencje', 'consequence', 'Konsekwencja', '8 aspektów
   wordTable(consequences, 'Aspekt', 'Co obejmuje')));
 
 document.getElementById('special').innerHTML = special.join('');
+
+// --- Kości z cyframi i symbolami ---
+const numeric = [];
+numeric.push(section('liczbowe', '20', 'Kości liczbowe', 'k3–k1000 i kość od–do',
+  `<p>Zwykłe kości: wynik to liczba od 1 do liczby ścian. W domyślnej puli są ${['3', '4', '5', '6', '8', '10', '12', '20', '100'].map(badge).join(' ')}
+   i ${badge('6dots')} (k6 z oczkami). W kreatorze są też k7, k16 i k1000 oraz kości „od–do”, np. 0–9 i 00–99
+   (k100 liczona od 00) – własny zakres ustawisz polem „kość od–do” w edytorze puli.</p>`));
+numeric.push(section('fudge', 'fudge', 'F± (kość Fudge / FATE)', 'minus, puste, plus – po 1/3',
+  `<p>Każdy wynik ma tę samą szansę: <strong>−</strong> (−1), <strong>puste</strong> (0) albo <strong>+</strong> (+1).
+   Zwykle rzuca się czterema naraz i sumuje: wynik od −4 do +4, najczęściej 0. W kreatorze jest też
+   ${badge('fudge-weak')} – słabsza wersja: minus i plus po 1/6, puste w 4/6 rzutów.</p>`));
+numeric.push(section('fu', 'fu', 'FU', 'k6 jako wyrocznia tak/nie',
+  `<p>Rzut k6, który od razu pokazuje odpowiedź wyroczni w stylu gry FU. Najpierw zadaj pytanie tak/nie, potem rzuć.</p>
+   <table><thead><tr><th>k6</th><th>Odpowiedź</th></tr></thead><tbody>` +
+  [6, 5, 4, 3, 2, 1].map(n => `<tr><td class="num">${n}</td><td class="main">${esc(fuMap[n].main)}</td></tr>`).join('') +
+  `</tbody></table><p class="meta">„i…” wzmacnia odpowiedź (dzieje się coś jeszcze w tę samą stronę), „ale…” dodaje komplikację.
+   Działa podobnie jak ⚖️ Odchylenie, tylko na k6 i bez kroku „standard”.</p>`));
+const bonusDice = [['ed_bonus_1_6', 'ed_penalty_1_6', '1 na k6', '≈17%'], ['ed_bonus', 'ed_penalty', '1–2 na k6', '≈33%'],
+  ['ed_bonus_half', 'ed_penalty_half', '1–3 na k6', '50%'], ['ed_bonus_2_3', 'ed_penalty_2_3', '1–4 na k6', '≈67%']];
+numeric.push(section('premie', 'ed_bonus', 'Kości premii i kary', '1/6+ … 2/3−',
+  `<p>Pokazują <strong>+</strong> (premia) albo <strong>−</strong> (kara) z podaną szansą, a w pozostałych rzutach są puste.
+   Liczba na kości to szansa: „1/3+” daje plus w co trzecim rzucie. Rzucasz je obok zwykłego testu,
+   gdy okoliczności mogą, ale nie muszą pomóc albo przeszkodzić – np. dobry sprzęt to kość premii, mgła to kość kary.
+   Ile znaczy plus albo minus (+1, dodatkowa kość, przesunięcie o stopień), ustalasz według swoich zasad.</p>
+   <table><thead><tr><th>Premia</th><th>Kara</th><th>Plus/minus, gdy na k6 wypadnie</th><th>Szansa</th></tr></thead><tbody>` +
+  bonusDice.map(([b, p, when, chance]) => `<tr><td>${badge(b)}</td><td>${badge(p)}</td><td>${when}</td><td>${chance}</td></tr>`).join('') +
+  `</tbody></table><p class="meta">Kości 1/6+ i 1/6− są tylko w kreatorze.</p>`));
+document.getElementById('numeric').innerHTML = numeric.join('');
+
+// --- Zestawy kości na tackach ---
+const combos = [
+  [['verb', 'abstract'], 'Co się dzieje i po co?', 'Klasyczna para „działanie + temat”, najbardziej uniwersalna.', 'zdradzić + dług'],
+  [['person', 'abstract'], 'Kto i czego chce?', 'NPC na szybko z motywacją.', 'przemytnik + zemsta'],
+  [['place', 'phenomenon'], 'Jak wygląda scena?', 'Miejsce i to, co w nim zwraca uwagę.', 'most + mgła, krypta + przeciąg'],
+  [['community', 'phenomenon'], 'Gdzie jest problem?', 'Gotowy zaczep przygody.', 'osada rybacka + zaraza'],
+  [['oracle-iching', 'oracle-deviation'], 'Dokąd to zmierza i jak mocno?', 'Kierunek z I Ching, siła z odchylenia.', 'Rozkwit → Stagnacja, nieznacznie ujemne'],
+  [['person', 'verb', 'item'], 'Co się wydarzyło?', 'Zdarzenie albo zaczep sceny.', 'kapłan ukrywa list'],
+  [['faction', 'verb', 'abstract'], 'Co knuje frakcja?', 'Plotka albo ruch frakcji między sesjami.', 'gildia przejmuje władzę'],
+  [['place', 'person', 'item'], 'Zalążek przygody', 'Gdzie, kto, co.', 'latarnia, wdowa, klucz']
+];
+document.getElementById('combos').innerHTML = `<table><thead><tr><th>Kości</th><th>Odpowiada na</th><th>Przykład</th></tr></thead><tbody>` +
+  combos.map(([keys, q, note, ex]) => `<tr><td style="white-space:nowrap">${keys.map(badge).join(' ')}</td><td><strong>${esc(q)}</strong><br><span class="meta">${esc(note)}</span></td><td>${esc(ex)}</td></tr>`).join('') +
+  `</tbody></table>`;
 
 // --- Tabele odpowiedzi ---
 const answerTables = [
