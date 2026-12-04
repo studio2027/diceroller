@@ -12,7 +12,7 @@ tabele.html           strona „Tabele i opisy kości”
 css/style.css         style aplikacji
 css/tabele.css        style strony z tabelami
 js/
-  words.js            tabele słów (miejsca, przedmioty, postaci, czasowniki, abstrakty, konsekwencje, społeczności, frakcje, zjawiska)
+  words.js            tabele słów (miejsca, przedmioty, postaci, czasowniki, abstrakty, konsekwencje, społeczności, frakcje, zjawiska, powiązania)
   oracle.js           zestaw „Wyrocznia”: pytania, hasła, odchylenie, test sceny, I Ching
   dice-svg.js         generatory ikon SVG kości + render wyników słownych
   dice-registry.js    rejestr kości (diceRegistry), szablony kreatora, domyślna pula
@@ -61,6 +61,12 @@ Hasła zależne od settingu mają zamiast jednej alternatywy trzy warianty: `rea
 
 🔀 Dowolne (Mix) losuje najpierw tabelę (miejsce, przedmiot, postać, czasownik, abstrakt, społeczność, frakcja,
 zjawisko – każda z równą szansą), a potem słowo; konsekwencje są poza Mixem.
+
+## Powiązanie
+
+🔗 Powiązanie – kim ta postać jest dla bohatera. 36 haseł (k6×k6): pierwsza k6 to rodzaj (rodzina, uczucia,
+praca i hierarchia, długi i przysługi, sekrety, wrogość i los), druga – konkretne powiązanie. Wynik pokazuje
+hasło, rodzaj i ewentualną uwagę, np. „wierzyciel – Długi i przysługi · bohater jest mu winien”. Nie wchodzi do 🔀 Dowolne.
 
 ## Kości zbiorcze
 
