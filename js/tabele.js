@@ -165,7 +165,7 @@ document.getElementById('numeric').innerHTML = numeric.join('');
 const combos = [
   [['verb', 'abstract'], 'Co się dzieje i po co?', 'Klasyczna para „działanie + temat”, najbardziej uniwersalna.', 'zdradzić + dług'],
   [['person', 'abstract'], 'Kto i czego chce?', 'NPC na szybko z motywacją.', 'przemytnik + zemsta'],
-  [['place', 'phenomenon'], 'Jak wygląda scena?', 'Miejsce i to, co w nim zwraca uwagę.', 'most + mgła, krypta + przeciąg'],
+  [['place', 'condition', 'phenomenon'], 'Jak wygląda scena?', 'Miejsce, jego stan i to, co w nim zwraca uwagę.', 'karczma, po bójce, przeciąg'],
   [['community', 'phenomenon'], 'Gdzie jest problem?', 'Gotowy zaczep przygody.', 'osada rybacka + zaraza'],
   [['oracle-iching', 'oracle-deviation'], 'Dokąd to zmierza i jak mocno?', 'Kierunek z I Ching, siła z odchylenia.', 'Rozkwit → Stagnacja, nieznacznie ujemne'],
   [['person', 'verb', 'item'], 'Co się wydarzyło?', 'Zdarzenie albo zaczep sceny.', 'kapłan ukrywa list'],
@@ -181,6 +181,7 @@ document.getElementById('combos').innerHTML = `<table><thead><tr><th>Kości</th>
 // --- Tabele odpowiedzi ---
 const answerTables = [
   ['miejsce', 'place', 'Miejsce', places, 'tylko miejsca w skali sceny'],
+  ['stan-miejsca', 'condition', 'Stan miejsca', conditions, 'w jakim stanie jest miejsce; ok. 1/3 rzutów daje stan nietypowy', 'Szczegół i zaczep'],
   ['przedmiot', 'item', 'Przedmiot', items, ''],
   ['postac', 'person', 'Postać', people, 'role i istoty'],
   ['czasownik', 'verb', 'Czasownik', verbs, ''],

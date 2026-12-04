@@ -98,6 +98,7 @@ const diceRegistry = {
   'verb': { label: '', color: '#c2632f', type: 'word', iconText: '🏃', iconCaption: 'Czasownik', wordTypeLabel: 'Czasownik', roll: () => rollWord(verbs, 'verb') },
   'abstract': { label: '', color: '#7a4fae', type: 'word', iconText: '💭', iconCaption: 'Abstrakt', wordTypeLabel: 'Abstrakt', roll: () => rollWord(abstracts, 'abstract') },
   'place': { label: '', color: '#1d6fa5', type: 'word', iconText: '📍', iconCaption: 'Miejsce', wordTypeLabel: 'Miejsce', roll: () => rollWord(places, 'place') },
+  'condition': { label: '', color: '#6b4f3a', type: 'word', iconText: '🏚️', iconCaption: 'Stan miejsca', wordTypeLabel: 'Stan miejsca', roll: () => rollWord(conditions, 'condition') },
   'item': { label: '', color: '#8a6d1e', type: 'word', iconText: '🗝️', iconCaption: 'Przedmiot', wordTypeLabel: 'Przedmiot', roll: () => rollWord(items, 'item') },
   'person': { label: '', color: '#9d3b6b', type: 'word', iconText: '👤', iconCaption: 'Postać', wordTypeLabel: 'Postać', roll: () => rollWord(people, 'person') },
   'relation': { label: '', color: '#5b4a8a', type: 'word', iconText: '🔗', iconCaption: 'Powiązanie', wordTypeLabel: 'Powiązanie', roll: () => rollWord(relations, 'relation') },
@@ -162,14 +163,14 @@ const initialCreatorTemplates = [
   { sides: '7' }, { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '16' }, { sides: '20' }, { sides: '100' }, { sides: '1000' },
   { sides: 'range', min: 0, max: 9, label: '0-9' },
   { sides: 'range', min: 0, max: 99, label: '00-99', pad: 2, color: '#3366cc' },
-  { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' }, { sides: 'motive' }, { sides: 'who' }, { sides: 'concrete' }, { sides: 'relation' }, { sides: 'tactic' }, { sides: 'manner' },
+  { sides: 'place' }, { sides: 'condition' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' }, { sides: 'motive' }, { sides: 'who' }, { sides: 'concrete' }, { sides: 'relation' }, { sides: 'tactic' }, { sides: 'manner' },
   { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-keyword' }, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching-single' }, { sides: 'oracle-iching' }
 ];
 
 const initialActivePool = [
   { sides: '3' }, { sides: '4' }, { sides: '5' }, { sides: '6' }, { sides: '6dots' },
   { sides: '8' }, { sides: '10' }, { sides: '12' }, { sides: '20' }, { sides: '100' },
-  { sides: 'place' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' }, { sides: 'motive' }, { sides: 'who' }, { sides: 'concrete' }, { sides: 'relation' }, { sides: 'tactic' }, { sides: 'manner' },
+  { sides: 'place' }, { sides: 'condition' }, { sides: 'item' }, { sides: 'person' }, { sides: 'verb' }, { sides: 'abstract' }, { sides: 'community' }, { sides: 'faction' }, { sides: 'phenomenon' }, { sides: 'consequence' }, { sides: 'anyword' }, { sides: 'motive' }, { sides: 'who' }, { sides: 'concrete' }, { sides: 'relation' }, { sides: 'tactic' }, { sides: 'manner' },
   { sides: 'oracle-question' }, ...oracleQuestionSlots, { sides: 'oracle-deviation' }, { sides: 'oracle-scene' }, { sides: 'oracle-iching-single' }, { sides: 'oracle-iching' },
   { sides: 'fudge' }, { sides: 'fu' }, { sides: 'ed_bonus' }, { sides: 'ed_penalty' },
   { sides: 'ed_bonus_half' }, { sides: 'ed_penalty_half' }, { sides: 'ed_bonus_2_3' }, { sides: 'ed_penalty_2_3' }

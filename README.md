@@ -44,6 +44,12 @@ Trzy kości odpowiedzi po 100 haseł (k100), dane w `js/words.js`, ułożone w g
 Hasła zależne od settingu mają warianty realny / fantasy / SF, np. „stacja – dworzec / stacja dyliżansów / terminal promów”.
 Te kości zastąpiły dawną kość 📦 Rzeczownik (usuniętą; jej hasła są w nowych tabelach albo pominięte celowo – pogoda, skala świata, zbyt ogólne).
 
+## Stan miejsca
+
+🏚️ Stan miejsca – 36 haseł (k6×k6), w jakim stanie jest miejsce, z krótkim szczegółem i zaczepem, np. „opuszczone niedawno –
+jedzenie jeszcze na stole; co ich wypłoszyło?”. 24 hasła to zwykła scenografia, 12 to stany nietypowe, więc ok. 1/3 rzutów
+daje coś niezwykłego. Nie wchodzi do 🔀 Dowolne.
+
 ## Społeczności i frakcje
 
 Dwie kości odpowiedzi, po 36 haseł (kolejność k6×k6), dane w `js/words.js`:
