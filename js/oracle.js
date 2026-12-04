@@ -94,3 +94,10 @@ function rollIchingSingle() {
   const h = ichingGrid[x - 1][y - 1];
   return { main: h.words.join(', '), alternative: `[${x},${y}] · heksagram nr ${h.n}`, type: 'oracle-iching-single' };
 }
+
+// Taktyka: taktyka (k10) i sposób (k8) w jednym wyniku, np. „podstęp, cudzymi rękami”.
+function rollTactic() {
+  const t = tactics[Math.floor(Math.random() * tactics.length)];
+  const m = manners[Math.floor(Math.random() * manners.length)];
+  return { main: `${t.main}, ${m}`, alternative: t.alternative, type: 'tactic' };
+}

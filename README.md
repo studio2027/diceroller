@@ -68,6 +68,13 @@ zjawisko – każda z równą szansą), a potem słowo; konsekwencje są poza Mi
 z kilkoma możliwymi kontekstami, np. „sąsiad – widzi, kto przychodzi i wychodzi; plotkarz, świadek, pomocna dłoń
 albo intruz”. Nie wchodzi do 🔀 Dowolne.
 
+## Taktyka
+
+🧭 Taktyka – jak ktoś działa tu i teraz (NPC, frakcja, złoczyńca). Jeden rzut daje taktykę (k10: obserwacja, dociekanie,
+konfrontacja, zastraszenie, negocjacja, zjednanie, podstęp, sabotaż, szukanie pomocy, wycofanie) i sposób (k8: ostrożnie,
+brawurowo, w sekrecie, publicznie, cudzymi rękami, po przygotowaniu, bez skrupułów, uczciwie), np. „podstęp, cudzymi rękami –
+kłamstwo, przebranie, odwrócenie uwagi”. Dane w `js/words.js` (`tactics`, `manners`), losowanie w `rollTactic` w `js/oracle.js`.
+
 ## Kości zbiorcze
 
 Losują jedno hasło z sumy haseł kilku tabel (każde hasło ma tę samą szansę, więc większe tabele wypadają częściej);

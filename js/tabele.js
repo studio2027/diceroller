@@ -170,7 +170,8 @@ const combos = [
   [['person', 'verb', 'item'], 'Co się wydarzyło?', 'Zdarzenie albo zaczep sceny.', 'kapłan ukrywa list'],
   [['faction', 'verb', 'abstract'], 'Co knuje frakcja?', 'Plotka albo ruch frakcji między sesjami.', 'gildia przejmuje władzę'],
   [['place', 'person', 'item'], 'Zalążek przygody', 'Gdzie, kto, co.', 'latarnia, wdowa, klucz'],
-  [['person', 'relation', 'abstract'], 'Kim jest dla kogoś i czego chce?', 'NPC z powiązaniem i motywacją.', 'przemytnik, wspólna przeszłość, zemsta']
+  [['person', 'relation', 'abstract'], 'Kim jest dla kogoś i czego chce?', 'NPC z powiązaniem i motywacją.', 'przemytnik, wspólna przeszłość, zemsta'],
+  [['faction', 'motive', 'tactic'], 'Co frakcja robi i jak?', 'Ruch frakcji: cel i sposób działania.', 'sekta, władza, sabotaż w sekrecie']
 ];
 document.getElementById('combos').innerHTML = `<table><thead><tr><th>Kości</th><th>Odpowiada na</th><th>Przykład</th></tr></thead><tbody>` +
   combos.map(([keys, q, note, ex]) => `<tr><td>${keys.map(k => `<span style="white-space:nowrap">${badge(k)} ${esc(diceRegistry[k].wordTypeLabel)}</span>`).join('<br>')}</td><td><strong>${esc(q)}</strong><br><span class="meta">${esc(note)}</span></td><td>${esc(ex)}</td></tr>`).join('') +
@@ -189,11 +190,21 @@ const answerTables = [
   ['powiazanie', 'relation', 'Powiązanie', relations, 'kim jedna postać jest dla drugiej – bohatera albo NPC; „tamten” to ta druga', 'Opis']
 ];
 
+const tacticSection = section('taktyka', 'tactic', 'Taktyka', `taktyka k${tactics.length} + sposób k${manners.length}, ${tactics.length * manners.length} kombinacji`,
+  `<p>Jak ktoś działa tu i teraz – NPC, frakcja, złoczyńca. Jeden rzut daje taktykę i sposób, np. „podstęp, cudzymi rękami”.
+   Cel na dłuższą metę podpowiada raczej 🎯 Motyw.</p>
+   <details><summary>Pokaż tabele</summary>
+   <table><thead><tr><th>k${tactics.length}</th><th>Taktyka</th><th>Na czym polega</th></tr></thead><tbody>` +
+  tactics.map((t, i) => `<tr><td class="num">${i + 1}</td><td class="main">${esc(t.main)}</td><td>${esc(t.alternative)}</td></tr>`).join('') +
+  `</tbody></table><table><thead><tr><th>k${manners.length}</th><th>Sposób</th></tr></thead><tbody>` +
+  manners.map((m, i) => `<tr><td class="num">${i + 1}</td><td class="main">${esc(m)}</td></tr>`).join('') +
+  `</tbody></table></details>`);
+
 document.getElementById('tables').innerHTML = answerTables.map(([id, key, title, data, note, secondHeader]) => {
   const s = diceScheme(data.length);
   const meta = `${hasel(data.length)}, ${s.label}${note ? ' – ' + note : ''}`;
   return section(id, key, title, meta, `<details><summary>Pokaż tabelę</summary>${wordTable(data, title, secondHeader)}</details>`);
-}).join('');
+}).join('') + tacticSection;
 
 // --- Spis treści ---
 document.getElementById('toc').innerHTML = [...document.querySelectorAll('h3[id]')]
