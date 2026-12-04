@@ -64,7 +64,7 @@ zjawisko – każda z równą szansą), a potem słowo; konsekwencje są poza Mi
 
 ## Powiązanie
 
-🔗 Powiązanie – kim ta postać jest dla bohatera. 36 haseł (k6×k6); zamiast alternatywy każde hasło ma krótki opis
+🔗 Powiązanie – kim jedna postać jest dla drugiej (bohatera albo NPC). 36 haseł (k6×k6); zamiast alternatywy każde hasło ma krótki opis
 z kilkoma możliwymi kontekstami, np. „sąsiad – widzi, kto przychodzi i wychodzi; plotkarz, świadek, pomocna dłoń
 albo intruz”. Nie wchodzi do 🔀 Dowolne.
 

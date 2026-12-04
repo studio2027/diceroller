@@ -170,7 +170,7 @@ const combos = [
   [['person', 'verb', 'item'], 'Co się wydarzyło?', 'Zdarzenie albo zaczep sceny.', 'kapłan ukrywa list'],
   [['faction', 'verb', 'abstract'], 'Co knuje frakcja?', 'Plotka albo ruch frakcji między sesjami.', 'gildia przejmuje władzę'],
   [['place', 'person', 'item'], 'Zalążek przygody', 'Gdzie, kto, co.', 'latarnia, wdowa, klucz'],
-  [['person', 'relation', 'abstract'], 'Kim jest dla bohatera i czego chce?', 'NPC z powiązaniem i motywacją.', 'przemytnik, wspólna przeszłość, zemsta']
+  [['person', 'relation', 'abstract'], 'Kim jest dla kogoś i czego chce?', 'NPC z powiązaniem i motywacją.', 'przemytnik, wspólna przeszłość, zemsta']
 ];
 document.getElementById('combos').innerHTML = `<table><thead><tr><th>Kości</th><th>Odpowiada na</th><th>Przykład</th></tr></thead><tbody>` +
   combos.map(([keys, q, note, ex]) => `<tr><td>${keys.map(k => `<span style="white-space:nowrap">${badge(k)} ${esc(diceRegistry[k].wordTypeLabel)}</span>`).join('<br>')}</td><td><strong>${esc(q)}</strong><br><span class="meta">${esc(note)}</span></td><td>${esc(ex)}</td></tr>`).join('') +
@@ -186,7 +186,7 @@ const answerTables = [
   ['spolecznosc', 'community', 'Społeczność', communities, ''],
   ['frakcja', 'faction', 'Frakcja', factions, ''],
   ['zjawisko', 'phenomenon', 'Zjawisko', phenomena, 'w skali sceny, bez pogody'],
-  ['powiazanie', 'relation', 'Powiązanie', relations, 'kim ta postać jest dla bohatera', 'Opis']
+  ['powiazanie', 'relation', 'Powiązanie', relations, 'kim jedna postać jest dla drugiej – bohatera albo NPC; „tamten” to ta druga', 'Opis']
 ];
 
 document.getElementById('tables').innerHTML = answerTables.map(([id, key, title, data, note, secondHeader]) => {
