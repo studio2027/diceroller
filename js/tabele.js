@@ -31,6 +31,7 @@ function diceScheme(n) {
   if (n === 64) return { label: 'k8×k8', num: i => `${Math.floor(i / 8) + 1}${(i % 8) + 1}` };
   if (n === 48) return { label: 'k8×k6', num: i => `${Math.floor(i / 6) + 1}${(i % 6) + 1}` };
   if (n === 36) return { label: 'k6×k6', num: i => `${Math.floor(i / 6) + 1}${(i % 6) + 1}` };
+  if (n === 10) return { label: 'k10', num: i => String(i + 1) };
   if (n === 8) return { label: 'k8', num: i => String(i + 1) };
   return { label: `1–${n}`, num: i => String(i + 1) };
 }
@@ -171,7 +172,7 @@ const combos = [
   [['faction', 'verb', 'abstract'], 'Co knuje frakcja?', 'Plotka albo ruch frakcji między sesjami.', 'gildia przejmuje władzę'],
   [['place', 'person', 'item'], 'Zalążek przygody', 'Gdzie, kto, co.', 'latarnia, wdowa, klucz'],
   [['person', 'relation', 'abstract'], 'Kim jest dla kogoś i czego chce?', 'NPC z powiązaniem i motywacją.', 'przemytnik, wspólna przeszłość, zemsta'],
-  [['faction', 'motive', 'tactic'], 'Co frakcja robi i jak?', 'Ruch frakcji: cel i sposób działania.', 'sekta, władza, sabotaż w sekrecie']
+  [['faction', 'motive', 'tactic', 'manner'], 'Co frakcja robi i jak?', 'Ruch frakcji: cel, taktyka i styl działania.', 'sekta, władza, sabotaż, w sekrecie']
 ];
 document.getElementById('combos').innerHTML = `<table><thead><tr><th>Kości</th><th>Odpowiada na</th><th>Przykład</th></tr></thead><tbody>` +
   combos.map(([keys, q, note, ex]) => `<tr><td>${keys.map(k => `<span style="white-space:nowrap">${badge(k)} ${esc(diceRegistry[k].wordTypeLabel)}</span>`).join('<br>')}</td><td><strong>${esc(q)}</strong><br><span class="meta">${esc(note)}</span></td><td>${esc(ex)}</td></tr>`).join('') +
@@ -187,24 +188,16 @@ const answerTables = [
   ['spolecznosc', 'community', 'Społeczność', communities, ''],
   ['frakcja', 'faction', 'Frakcja', factions, ''],
   ['zjawisko', 'phenomenon', 'Zjawisko', phenomena, 'w skali sceny, bez pogody'],
+  ['taktyka', 'tactic', 'Taktyka', tactics, 'jak ktoś działa tu i teraz; cel na dłuższą metę podpowiada raczej 🎯 Motyw', 'Na czym polega'],
+  ['sposob', 'manner', 'Sposób', manners, 'w jakim stylu ktoś działa; dobrze łączy się z Taktyką', 'Na czym polega'],
   ['powiazanie', 'relation', 'Powiązanie', relations, 'kim jedna postać jest dla drugiej – bohatera albo NPC; „tamten” to ta druga', 'Opis']
 ];
-
-const tacticSection = section('taktyka', 'tactic', 'Taktyka', `taktyka k${tactics.length} + sposób k${manners.length}, ${tactics.length * manners.length} kombinacji`,
-  `<p>Jak ktoś działa tu i teraz – NPC, frakcja, złoczyńca. Jeden rzut daje taktykę i sposób, np. „podstęp, cudzymi rękami”.
-   Cel na dłuższą metę podpowiada raczej 🎯 Motyw.</p>
-   <details><summary>Pokaż tabele</summary>
-   <table><thead><tr><th>k${tactics.length}</th><th>Taktyka</th><th>Na czym polega</th></tr></thead><tbody>` +
-  tactics.map((t, i) => `<tr><td class="num">${i + 1}</td><td class="main">${esc(t.main)}</td><td>${esc(t.alternative)}</td></tr>`).join('') +
-  `</tbody></table><table><thead><tr><th>k${manners.length}</th><th>Sposób</th></tr></thead><tbody>` +
-  manners.map((m, i) => `<tr><td class="num">${i + 1}</td><td class="main">${esc(m)}</td></tr>`).join('') +
-  `</tbody></table></details>`);
 
 document.getElementById('tables').innerHTML = answerTables.map(([id, key, title, data, note, secondHeader]) => {
   const s = diceScheme(data.length);
   const meta = `${hasel(data.length)}, ${s.label}${note ? ' – ' + note : ''}`;
   return section(id, key, title, meta, `<details><summary>Pokaż tabelę</summary>${wordTable(data, title, secondHeader)}</details>`);
-}).join('') + tacticSection;
+}).join('');
 
 // --- Spis treści ---
 document.getElementById('toc').innerHTML = [...document.querySelectorAll('h3[id]')]

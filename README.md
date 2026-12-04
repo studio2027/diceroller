@@ -68,12 +68,13 @@ zjawisko – każda z równą szansą), a potem słowo; konsekwencje są poza Mi
 z kilkoma możliwymi kontekstami, np. „sąsiad – widzi, kto przychodzi i wychodzi; plotkarz, świadek, pomocna dłoń
 albo intruz”. Nie wchodzi do 🔀 Dowolne.
 
-## Taktyka
+## Taktyka i Sposób
 
-🧭 Taktyka – jak ktoś działa tu i teraz (NPC, frakcja, złoczyńca). Jeden rzut daje taktykę (k10: obserwacja, dociekanie,
-konfrontacja, zastraszenie, negocjacja, zjednanie, podstęp, sabotaż, szukanie pomocy, wycofanie) i sposób (k8: ostrożnie,
-brawurowo, w sekrecie, publicznie, cudzymi rękami, po przygotowaniu, bez skrupułów, uczciwie), np. „podstęp, cudzymi rękami –
-kłamstwo, przebranie, odwrócenie uwagi”. Dane w `js/words.js` (`tactics`, `manners`), losowanie w `rollTactic` w `js/oracle.js`.
+Dwie osobne kości o tym, jak ktoś działa tu i teraz (NPC, frakcja, złoczyńca); dane w `js/words.js` (`tactics`, `manners`):
+
+- 🧭 Taktyka (k10): obserwacja, dociekanie, konfrontacja, zastraszenie, negocjacja, zjednanie, podstęp, sabotaż,
+  szukanie pomocy, wycofanie – z opisem, na czym polega.
+- 🎚️ Sposób (k8): ostrożnie, brawurowo, w sekrecie, publicznie, cudzymi rękami, po przygotowaniu, bez skrupułów, uczciwie.
 
 ## Kości zbiorcze
 
