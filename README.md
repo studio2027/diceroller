@@ -44,6 +44,12 @@ Trzy kości odpowiedzi po 100 haseł (k100), dane w `js/words.js`, ułożone w g
 Hasła zależne od settingu mają warianty realny / fantasy / SF, np. „stacja – dworzec / stacja dyliżansów / terminal promów”.
 Te kości zastąpiły dawną kość 📦 Rzeczownik (usuniętą; jej hasła są w nowych tabelach albo pominięte celowo – pogoda, skala świata, zbyt ogólne).
 
+## Nastrój
+
+😐 Nastrój – nastrój NPC, 36 haseł (k6×k6) jako rzeczowniki (pasują do każdej płci), z opisem zachowania i zaczepem,
+np. „wstyd – czerwieni się, zmienia temat; co ukrywa?”. 6 haseł to silne emocje, więc skrajny nastrój wypada w ok. 1/6 rzutów.
+Nie wchodzi do 🔀 Dowolne.
+
 ## Stan miejsca
 
 🏚️ Stan miejsca – 36 haseł (k6×k6), w jakim stanie jest miejsce, z krótkim szczegółem i zaczepem, np. „opuszczone niedawno –

@@ -164,7 +164,7 @@ document.getElementById('numeric').innerHTML = numeric.join('');
 // --- Zestawy kości na tackach ---
 const combos = [
   [['verb', 'abstract'], 'Co się dzieje i po co?', 'Klasyczna para „działanie + temat”, najbardziej uniwersalna.', 'zdradzić + dług'],
-  [['person', 'abstract'], 'Kto i czego chce?', 'NPC na szybko z motywacją.', 'przemytnik + zemsta'],
+  [['person', 'mood', 'abstract'], 'Kto, w jakim nastroju i czego chce?', 'NPC na szybko: postać, nastrój i motywacja.', 'przemytnik, niepokój, zemsta'],
   [['place', 'condition', 'phenomenon'], 'Jak wygląda scena?', 'Miejsce, jego stan i to, co w nim zwraca uwagę.', 'karczma, po bójce, przeciąg'],
   [['community', 'phenomenon'], 'Gdzie jest problem?', 'Gotowy zaczep przygody.', 'osada rybacka + zaraza'],
   [['oracle-iching', 'oracle-deviation'], 'Dokąd to zmierza i jak mocno?', 'Kierunek z I Ching, siła z odchylenia.', 'Rozkwit → Stagnacja, nieznacznie ujemne'],
@@ -184,6 +184,7 @@ const answerTables = [
   ['stan-miejsca', 'condition', 'Stan miejsca', conditions, 'w jakim stanie jest miejsce; ok. 1/3 rzutów daje stan nietypowy', 'Szczegół i zaczep'],
   ['przedmiot', 'item', 'Przedmiot', items, ''],
   ['postac', 'person', 'Postać', people, 'role i istoty'],
+  ['nastroj', 'mood', 'Nastrój', moods, 'nastrój NPC; ok. 1/6 rzutów to silne emocje', 'Jak to widać i zaczep'],
   ['czasownik', 'verb', 'Czasownik', verbs, ''],
   ['abstrakt', 'abstract', 'Abstrakt', abstracts, 'alternatywa to przewrotka'],
   ['spolecznosc', 'community', 'Społeczność', communities, ''],
