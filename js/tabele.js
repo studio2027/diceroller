@@ -186,7 +186,7 @@ const answerTables = [
   ['spolecznosc', 'community', 'Społeczność', communities, ''],
   ['frakcja', 'faction', 'Frakcja', factions, ''],
   ['zjawisko', 'phenomenon', 'Zjawisko', phenomena, 'w skali sceny, bez pogody'],
-  ['powiazanie', 'relation', 'Powiązanie', relations, 'kim ta postać jest dla bohatera; pierwsza k6 to rodzaj', 'Rodzaj i uwagi']
+  ['powiazanie', 'relation', 'Powiązanie', relations, 'kim ta postać jest dla bohatera', 'Rodzaj i uwagi']
 ];
 
 document.getElementById('tables').innerHTML = answerTables.map(([id, key, title, data, note, secondHeader]) => {

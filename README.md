@@ -64,8 +64,8 @@ zjawisko – każda z równą szansą), a potem słowo; konsekwencje są poza Mi
 
 ## Powiązanie
 
-🔗 Powiązanie – kim ta postać jest dla bohatera. 36 haseł (k6×k6): pierwsza k6 to rodzaj (rodzina, uczucia,
-praca i hierarchia, długi i przysługi, sekrety, wrogość i los), druga – konkretne powiązanie. Wynik pokazuje
+🔗 Powiązanie – kim ta postać jest dla bohatera. 36 haseł (k6×k6) w luźnych grupach (rodzina, uczucia,
+praca i hierarchia, długi i przysługi, sekrety, wrogość i los – nie po 6 w każdej). Wynik pokazuje
 hasło, rodzaj i ewentualną uwagę, np. „wierzyciel – Długi i przysługi · bohater jest mu winien”. Nie wchodzi do 🔀 Dowolne.
 
 ## Kości zbiorcze
